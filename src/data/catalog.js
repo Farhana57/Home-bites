@@ -1,0 +1,587 @@
+/**
+ * Home Bites — mock catalog.
+ * Frontend-only data: no API, no database. Prices are in BDT (৳).
+ */
+
+export const FALLBACK_IMAGE = '/images/placeholder-grocery.webp';
+
+export const PAYMENT_METHODS = [
+  {
+    id: 'cod',
+    en: 'Cash on Delivery',
+    bn: 'ক্যাশ অন ডেলিভারি',
+    note: { en: 'Pay when your order arrives', bn: 'পণ্য হাতে পেয়ে টাকা দিন' },
+  },
+  {
+    id: 'bkash',
+    en: 'bKash',
+    bn: 'বিকাশ',
+    note: { en: 'Instant mobile payment', bn: 'সহজ মোবাইল পেমেন্ট' },
+  },
+  {
+    id: 'nagad',
+    en: 'Nagad',
+    bn: 'নগদ',
+    note: { en: 'Fast digital wallet payment', bn: 'দ্রুত ডিজিটাল পেমেন্ট' },
+  },
+  {
+    id: 'card',
+    en: 'Credit / Debit Card',
+    bn: 'ক্রেডিট / ডেবিট কার্ড',
+    note: { en: 'Visa, Mastercard & local cards', bn: 'ভিসা, মাস্টারকার্ড ও অন্যান্য কার্ড' },
+  },
+];
+
+export const FREE_SHIPPING_THRESHOLD = 1500;
+
+export const bdt = (value) =>
+  '৳' + Number(value || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+export const discountOf = (price, oldPrice) =>
+  oldPrice && oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+
+/* ------------------------------------------------------------------ */
+/* Helpline, delivery zones, time slots, outlets                     */
+/* ------------------------------------------------------------------ */
+
+export const HELPLINE = {
+  phone: '01759945057',
+  whatsapp: '8801759945057',
+  email: 'support@homebitesbd.com',
+  hours: {
+    en: '8am – 10pm',
+    bn: 'সকাল ৮টা – রাত ১০টা',
+  },
+};
+
+export const ZONES = [
+  { id: 'zindabazar', en: 'Zindabazar', bn: 'জিন্দাবাজার' },
+  { id: 'amberkhana', en: 'Amberkhana', bn: 'আম্বরখানা' },
+  { id: 'subidbazar', en: 'Subidbazar', bn: 'সুবিদবাজার' },
+  { id: 'uposhohor', en: 'Uposhohor', bn: 'উপশহর' },
+  { id: 'shibgonj', en: 'Shibgonj', bn: 'শিবগঞ্জ' },
+  { id: 'mejortila', en: 'Mejortila', bn: 'মেজরটিলা' },
+  { id: 'akhaliya', en: 'Akhaliya', bn: 'আখালিয়া' },
+  { id: 'rikabi-bazar', en: 'Rikabi Bazar', bn: 'রিকাবীবাজার' },
+];
+
+export const TIME_SLOTS = [
+  { id: 'asap', en: 'As soon as possible', bn: 'যত দ্রুত সম্ভব', note: { en: '60 mins', bn: '৬০ মিনিট' } },
+  { id: 'slot-10-12', en: 'Today · 10 AM – 12 PM', bn: 'আজ · সকাল ১০টা – ১২টা' },
+  { id: 'slot-12-2', en: 'Today · 12 PM – 2 PM', bn: 'আজ · দুপুর ১২টা – ২টা' },
+  { id: 'slot-4-6', en: 'Today · 4 PM – 6 PM', bn: 'আজ · বিকাল ৪টা – ৬টা' },
+  { id: 'slot-6-8', en: 'Today · 6 PM – 8 PM', bn: 'আজ · সন্ধ্যা ৬টা – ৮টা' },
+  { id: 'slot-8-10', en: 'Today · 8 PM – 10 PM', bn: 'আজ · রাত ৮টা – ১০টা' },
+  { id: 'tomorrow', en: 'Tomorrow · 8 AM – 10 AM', bn: 'আগামীকাল · সকাল ৮টা – ১০টা' },
+];
+
+export const OUTLETS = [
+  {
+    id: 'zindabazar',
+    name: { en: 'Zindabazar Outlet', bn: 'জিন্দাবাজার আউটলেট' },
+    address: { en: 'Zindabazar Point, Sylhet 3100', bn: 'জিন্দাবাজার পয়েন্ট, সিলেট ৩১০০' },
+    hours: { en: '8am – 10pm', bn: 'সকাল ৮টা – রাত ১০টা' },
+    image: '/images/outlets/zindabazar.webp',
+  },
+  {
+    id: 'amberkhana',
+    name: { en: 'Amberkhana Outlet', bn: 'আম্বরখানা আউটলেট' },
+    address: { en: 'Amberkhana Chowmohoni, Sylhet', bn: 'আম্বরখানা চৌমোহনী, সিলেট' },
+    hours: { en: '9am – 9pm', bn: 'সকাল ৯টা – রাত ৯টা' },
+    image: '/images/outlets/amberkhana.webp',
+  },
+  {
+    id: 'subidbazar',
+    name: { en: 'Subidbazar Outlet', bn: 'সুবিদবাজার আউটলেট' },
+    address: { en: 'Subidbazar Main Road, Sylhet', bn: 'সুবিদবাজার মেইন রোড, সিলেট' },
+    hours: { en: '9am – 9pm', bn: 'সকাল ৯টা – রাত ৯টা' },
+    image: '/images/outlets/subidbazar.webp',
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Departments & Khaas categories                                      */
+/* ------------------------------------------------------------------ */
+
+const c = (id, en, bn, emoji, subs = [], tint = 'green', image = null) => ({
+  id,
+  en,
+  bn,
+  emoji,
+  image: image || `/images/categories/${id}.webp`,
+  tint,
+  subs: subs.map(([se, sb]) => ({ en: se, bn: sb })),
+});
+
+export const KHAAS_CATEGORIES = [
+  c('all-products', 'All Products', 'সব পণ্য', '🛍️', [['Featured', 'ফিচার্ড'], ['New Arrivals', 'নতুন পণ্য']], 'emerald'),
+  c('seasonal-collection', 'Seasonal Collection', 'সিজনাল কালেকশন', '🍂', [['Winter Special', 'শীতের বিশেষ'], ['Festive Picks', 'উৎসবের সংগ্রহ']], 'amber'),
+  c('poultry-meat', 'Poultry & Meat', 'পোল্ট্রি ও মাংস', '🍗', [['Chicken', 'মুরগি'], ['Beef & Mutton', 'গরু ও খাসি']], 'rose'),
+  c('rice-pulse-grains', 'Rice, Pulse & Grains', 'চাল, ডাল ও শস্য', '🌾', [['Rice', 'চাল'], ['Daal & Pulses', 'ডাল'], ['Atta & Suji', 'আটা ও সুজি']], 'amber'),
+  c('honey', 'Honey', 'মধু', '🍯', [['Sundarban Honey', 'সুন্দরবনের মধু'], ['Mustard Honey', 'সরিষা ফুলের মধু']], 'yellow'),
+  c('combo-offer', 'Combo Offer', 'কম্বো অফার', '🎁', [['Family Combo', 'ফ্যামিলি কম্বো'], ['Kitchen Saver', 'কিচেন সেভার']], 'orange'),
+  c('spices', 'Spices', 'মসলা', '🌶️', [['Powdered Spices', 'গুঁড়া মসলা'], ['Whole Spices', 'আস্ত মসলা']], 'red'),
+  c('oil', 'Oil', 'তেল', '🫗', [['Mustard Oil', 'সরিষার তেল'], ['Soybean & Olive Oil', 'সয়াবিন ও অলিভ অয়েল']], 'yellow'),
+  c('tea-snacks-drinks', 'Tea, Snacks & Drinks', 'চা, স্ন্যাকস ও পানীয়', '🍵', [['Tea & Coffee', 'চা ও কফি'], ['Snacks & Biscuits', 'স্ন্যাকস ও বিস্কুট'], ['Drinks & Juice', 'পানীয় ও জুস']], 'emerald'),
+  c('super-foods', 'Super Foods', 'সুপার ফুডস', '🌱', [['Chia & Seeds', 'চিয়া ও সিডস'], ['Herbal Mix', 'হারবাল মিক্স']], 'teal'),
+  c('sweeteners-dairy', 'Sweeteners & Dairy', 'মিষ্টি/গুড় ও ডেইরি', '🥛', [['Date Gur & Sugar', 'খেজুর গুড় ও চিনি'], ['Milk, Yogurt & Butter', 'দুধ, দই ও বাটার']], 'sky'),
+  c('dry-fish', 'Dry Fish', 'শুঁটকি মাছ', '🐟', [['Loitta & Churi', 'লইট্টা ও ছুরি'], ['Shutki Pack', 'শুঁটকি প্যাক']], 'cyan'),
+  c('pickles-chutney', 'Pickles & Chutney', 'আচার ও চাটনি', '🫙', [['Mango & Olive Pickle', 'আম ও জলপাই আচার'], ['Chutney', 'চাটনি']], 'orange'),
+  c('nuts-dates', 'Nuts & Dates', 'বাদাম ও খেজুর', '🥜', [['Almond, Cashew & Pistachio', 'কাঠবাদাম, কাজু ও পেস্তা'], ['Dates (Khejur)', 'খেজুর']], 'amber'),
+];
+
+export const CATEGORIES = [
+  ...KHAAS_CATEGORIES,
+  c('rice', 'Rice', 'চাল', '🍚', [['Loose Rice', 'খোলা চাল'], ['Packed Rice', 'প্যাকেট চাল']], 'amber'),
+  c('daal', 'Daal & Pulses', 'ডাল', '🫘', [['Loose Daal', 'খোলা ডাল'], ['Packed Daal', 'প্যাকেট ডাল']], 'orange'),
+  c('eggs', 'Eggs', 'ডিম', '🥚', [['Farm Eggs', 'ফার্ম ডিম'], ['Deshi Eggs', 'দেশি ডিম']], 'stone'),
+  c('tea', 'Tea', 'চা', '🍵', [['Black Tea', 'ব্ল্যাক টি'], ['Green Tea', 'গ্রিন টি'], ['Flavored Tea', 'ফ্লেভারড টি']], 'emerald'),
+  c('soft-drinks', 'Soft Drinks', 'কোল্ড ড্রিংকস', '🥤', [['Soft Drinks', 'সফট ড্রিংকস']], 'rose'),
+  c('frozen', 'Frozen', 'ফ্রোজেন', '🧊', [['Paratha & Roti', 'পরোটা ও রুটি'], ['Samosa', 'সমুচা'], ['Frozen Snacks', 'ফ্রোজেন স্ন্যাকস']], 'sky'),
+  c('coffee', 'Coffee', 'কফি', '☕', [['Instant Coffee', 'ইনস্ট্যান্ট কফি']], 'amber'),
+  c('ice-cream', 'Ice Cream', 'আইসক্রিম', '🍦', [['Tubs & Sticks', 'টাব ও স্টিক']], 'pink'),
+  c('noodles', 'Noodles', 'নুডলস', '🍜', [['Instant Noodles', 'ইনস্ট্যান্ট নুডলস'], ['Pasta', 'পাস্তা'], ['Macaroni', 'ম্যাকারনি']], 'orange'),
+  c('biscuits', 'Biscuits', 'বিস্কুট', '🍪', [['Cream Biscuit', 'ক্রিম বিস্কুট'], ['Toast Biscuit', 'টোস্ট বিস্কুট']], 'amber'),
+  c('candy-chocolate', 'Candy & Chocolate', 'ক্যান্ডি ও চকলেট', '🍫', [['Chocolate', 'চকলেট'], ['Candy', 'ক্যান্ডি']], 'rose'),
+  c('juice', 'Juice', 'জুস', '🧃', [['Fruit Juice', 'ফলের জুস']], 'orange'),
+  c('cereals', 'Cereals', 'সিরিয়াল', '🥣', [['Corn Flakes', 'কর্ন ফ্লেক্স']], 'amber'),
+  c('chips-pretzels', 'Chips & Pretzels', 'চিপস', '🥨', [['Chips', 'চিপস']], 'yellow'),
+  c('sauces', 'Sauces', 'সস', '🥫', [['Tomato Sauce', 'টমেটো সস'], ['Soy Sauce', 'সয়া সস']], 'red'),
+  c('powder-milk', 'Powder Milk', 'গুঁড়া দুধ', '🥛', [['Full Cream Milk', 'ফুল ক্রিম মিল্ক']], 'blue'),
+  c('breads', 'Breads', 'ব্রেড', '🍞', [['Loaf & Buns', 'লোফ ও বান']], 'stone'),
+  c('yogurt', 'Yogurt', 'দই', '🍶', [['Sweet Yogurt', 'মিষ্টি দই']], 'violet'),
+  c('baking', 'Baking Needs', 'বেকিং সামগ্রী', '🧁', [['Baking Powder & Cocoa', 'বেকিং পাউডার ও কোকো']], 'rose'),
+  c('butter', 'Butter', 'বাটার', '🧈', [['Butter & Spread', 'বাটার ও স্প্রেড']], 'yellow'),
+  c('meat', 'Meat', 'মাংস', '🍗', [['Chicken', 'মুরগি'], ['Beef', 'গরু']], 'red'),
+  c('fish', 'Fish', 'মাছ', '🐟', [['Fresh Fish', 'তাজা মাছ']], 'sky'),
+  c('vegetables', 'Fresh Vegetables', 'সবজি', '🥬', [['Fresh Vegetables', 'তাজা সবজি']], 'green'),
+  c('fruits', 'Fresh Fruits', 'ফল', '🍎', [['Fresh Fruits', 'তাজা ফল']], 'rose'),
+  c('salt-sugar', 'Salt & Sugar', 'লবণ ও চিনি', '🧂', [['Salt', 'লবণ'], ['Sugar', 'চিনি']], 'sky'),
+  c('uht-milk', 'Liquid & UHT Milk', 'তরল দুধ', '🥛', [['UHT Milk', 'ইউএইচটি মিল্ক']], 'blue'),
+  c('baby', 'Baby Food & Care', 'বেবি ফুড ও কেয়ার', '🍼', [['Baby Food', 'বেবি ফুড']], 'pink'),
+  c('personal-care', 'Personal Care', 'পার্সোনাল কেয়ার', '🧼', [['Face Wash', 'ফেস ওয়াশ'], ['Body Lotion', 'বডি লোশন'], ['Soap', 'সাবান'], ['Oral Care', 'ওরাল কেয়ার']], 'teal'),
+  c('shampoo', 'Shampoo', 'শ্যাম্পু', '🧴', [['Shampoo', 'শ্যাম্পু']], 'violet'),
+  c('conditioners', 'Conditioners', 'কন্ডিশনার', '💧', [['Conditioner', 'কন্ডিশনার']], 'sky'),
+  c('home-cleaning', 'Home Cleaning', 'হোম ক্লিনিং', '🧽', [['Detergent', 'ডিটারজেন্ট'], ['Dishwash', 'ডিশওয়াশ'], ['Toilet Cleaner', 'টয়লেট ক্লিনার'], ['Floor Cleaner', 'ফ্লোর ক্লিনার']], 'cyan'),
+  c('toys', 'Toys & Sports', 'খেলনা ও স্পোর্টস', '🧸', [['Toys', 'খেলনা']], 'yellow'),
+  c('fashion', 'Fashion & Lifestyle', 'ফ্যাশন ও লাইফস্টাইল', '👗', [['Panjabi', 'পাঞ্জাবি'], ['Body Spray & Perfume', 'বডি স্প্রে ও পারফিউম']], 'pink'),
+  c('sauces-pickles', 'Sauces & Pickles', 'সস ও আচার', '🫙', [['Pickle', 'আচার'], ['Chutney', 'চাটনি']], 'orange'),
+  c('atta', 'Atta Maida & Suji', 'আটা ময়দা সুজি', '🌾', [['Atta', 'আটা'], ['Maida', 'ময়দা'], ['Suji', 'সুজি']], 'stone'),
+  c('soup', 'Soup', 'সূপ', '🥣', [['Soup Packets', 'সূপ প্যাকেট']], 'orange'),
+];
+
+export const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((cat) => [cat.id, cat]));
+
+export const HIGHLIGHTS = [
+  {
+    id: 'weekday-deals',
+    en: 'Weekday Deals',
+    bn: 'সপ্তাহের ডিল',
+    emoji: '⚡',
+    image: '/images/highlights/weekday-deals.webp',
+    badge: { en: 'Deal', bn: 'ডিল' },
+  },
+  {
+    id: 'happy-hour',
+    en: 'Happy Hour',
+    bn: 'হ্যাপি আওয়ার',
+    emoji: '⏰',
+    image: '/images/highlights/happy-hour.webp',
+    badge: { en: 'Live', bn: 'লাইভ' },
+  },
+  {
+    id: 'hot-trending',
+    en: 'Hot & Trending',
+    bn: 'ট্রেন্ডিং',
+    emoji: '🔥',
+    image: '/images/highlights/hot-trending.webp',
+    badge: { en: 'Hot', bn: 'হট' },
+  },
+  {
+    id: 'unilever-week',
+    en: 'Unilever Week',
+    bn: 'ইউনিলিভার সপ্তাহ',
+    emoji: '🛒',
+    image: '/images/highlights/unilever-week.webp',
+    badge: { en: 'Save', bn: 'সেভ' },
+  },
+  {
+    id: 'buy-save',
+    en: 'Buy & Save',
+    bn: 'কিনুন ও বাঁচান',
+    emoji: '💰',
+    image: '/images/highlights/buy-save.webp',
+    badge: { en: 'Bulk', bn: 'বাল্ক' },
+  },
+];
+
+export const SITE_PAGES = [
+  {
+    id: 'offers',
+    title: { en: 'Offers', bn: 'অফারসমূহ' },
+    badge: { en: 'Hot Deals', bn: 'চলমান অফার' },
+    image: '/images/pages/offers.webp',
+    summary: {
+      en: 'Weekly discount bundles, combo packs and seasonal price drops across Sylhet.',
+      bn: 'সিলেটজুড়ে সাপ্তাহিক ডিসকাউন্ট, কম্বো প্যাক ও মৌসুমি ছাড়।',
+    },
+  },
+  {
+    id: 'products',
+    title: { en: 'Products', bn: 'সব পণ্য' },
+    badge: { en: 'Full Catalog', bn: 'সম্পূর্ণ ক্যাটালগ' },
+    image: '/images/pages/products.webp',
+    summary: {
+      en: 'Browse every grocery item, spice, oil, snack and household essential in one place.',
+      bn: 'গ্রোসারি, মসলা, তেল, স্ন্যাকস ও সংসারের সব পণ্য এক জায়গায় দেখুন।',
+    },
+  },
+  {
+    id: 'corporate',
+    title: { en: 'Corporate', bn: 'কর্পোরেট' },
+    badge: { en: 'B2B & Gifting', bn: 'কর্পোরেট ও গিফট' },
+    image: '/images/pages/corporate.webp',
+    summary: {
+      en: 'Office pantry supplies, festival gift boxes and bulk orders for organizations.',
+      bn: 'অফিস প্যান্ট্রি সাপ্লাই, উৎসবের গিফট বক্স এবং প্রতিষ্ঠানের বাল্ক অর্ডার।',
+    },
+  },
+  {
+    id: 'distributor',
+    title: { en: 'Distributor', bn: 'ডিস্ট্রিবিউটর' },
+    badge: { en: 'Partnership', bn: 'পার্টনারশিপ' },
+    image: '/images/pages/distributor.webp',
+    summary: {
+      en: 'Regional distribution opportunities for trusted local supply partners.',
+      bn: 'নির্ভরযোগ্য লোকাল সাপ্লাই পার্টনারদের জন্য ডিস্ট্রিবিউশন সুযোগ।',
+    },
+  },
+  {
+    id: 'franchisee',
+    title: { en: 'Franchisee', bn: 'ফ্র্যাঞ্চাইজি' },
+    badge: { en: 'Store Model', bn: 'আউটলেট মডেল' },
+    image: '/images/pages/franchisee.webp',
+    summary: {
+      en: 'Open a neighborhood Home Bites store with guided setup and supply support.',
+      bn: 'সহজ সেটআপ ও সাপ্লাই সাপোর্টে নিজ এলাকায় Home Bites আউটলেট চালু করুন।',
+    },
+  },
+  {
+    id: 'outlets',
+    title: { en: 'Outlets', bn: 'আউটলেটসমূহ' },
+    badge: { en: 'Sylhet Hubs', bn: 'সিলেট হাব' },
+    image: '/images/pages/outlets.webp',
+    summary: {
+      en: 'Visit our Zindabazar, Amberkhana and Subidbazar outlets or order for pickup.',
+      bn: 'জিন্দাবাজার, আম্বরখানা ও সুবিদবাজার আউটলেটে আসুন অথবা পিকআপ অর্ডার করুন।',
+    },
+  },
+  {
+    id: 'impact-stories',
+    title: { en: 'Impact Stories', bn: 'ইমপ্যাক্ট স্টোরিজ' },
+    badge: { en: 'Local Producers', bn: 'স্থানীয় প্রডিউসার' },
+    image: '/images/pages/impact-stories.webp',
+    summary: {
+      en: 'Stories behind fair sourcing, farmers and small-batch food makers.',
+      bn: 'সরাসরি সোর্সিং, কৃষক ও স্থানীয় ফুড প্রডিউসারদের গল্প।',
+    },
+  },
+  {
+    id: 'halal-investment',
+    title: { en: 'Halal Investment', bn: 'হালাল ইনভেস্টমেন্ট' },
+    badge: { en: 'Ethical Growth', bn: 'হালাল উদ্যোগ' },
+    image: '/images/pages/halal-investment.webp',
+    summary: {
+      en: 'Transparent profit-sharing and asset-backed food & retail growth initiatives.',
+      bn: 'স্বচ্ছ প্রফিট-শেয়ারিং ও বাস্তব পণ্যের ভিত্তিতে গ্রোসারি ও রিটেইল উদ্যোগ।',
+    },
+  },
+  {
+    id: 'blog',
+    title: { en: 'Blog', bn: 'ব্লগ' },
+    badge: { en: 'Recipes & Guides', bn: 'রেসিপি ও গাইড' },
+    image: '/images/pages/blog.webp',
+    summary: {
+      en: 'Healthy eating tips, traditional recipes and smart grocery buying guides.',
+      bn: 'হেলদি খাওয়া-দাওয়া, ঘরোয়া রেসিপি ও স্মার্ট বাজার গাইড।',
+    },
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Products                                                            */
+/* ------------------------------------------------------------------ */
+
+const v = (label, price, oldPrice = null) => ({ label, price, oldPrice });
+
+const mk = (id, en, bn, cat, sub, emoji, variants, extra = {}) => ({
+  id,
+  name: { en, bn },
+  cat,
+  sub,
+  emoji,
+  image: extra.image || `/images/products/${id}.webp`,
+  variants,
+  brand: extra.brand || 'Home Bites',
+  deal: extra.deal || null,
+  tags: extra.tags || [],
+  minQty: extra.minQty || null,
+  rating: extra.rating || 4.7,
+  reviews: extra.reviews || 128,
+});
+
+export const PRODUCTS = [
+  mk('rice-chinigura', 'Chinigura Aromatic Rice', 'চিনিগুঁড়া সুগন্ধি চাল', 'rice', 'Loose Rice', '🍚',
+    [v('1kg', 165, 195), v('5kg', 780, 870), v('25kg', 3700, 3950)],
+    { brand: 'Home Bites', tags: ['top-seller'], rating: 4.9, reviews: 412 }),
+  mk('rice-miniket', 'Miniket Rice', 'মিনিকেট চাল', 'rice', 'Packed Rice', '🌾',
+    [v('5kg', 395, 430), v('25kg', 1890, 1990)],
+    { brand: 'Pran', tags: ['most-picked'], rating: 4.8, reviews: 356 }),
+  mk('rice-kalijira', 'Kalijira Rice', 'কালিজিরা চাল', 'rice', 'Loose Rice', '🍚',
+    [v('1kg', 210, 230)], { brand: 'Home Bites', rating: 4.7, reviews: 88 }),
+  mk('rice-basmati', 'Basmati Rice', 'বাসমতি চাল', 'rice', 'Packed Rice', '🍛',
+    [v('1kg', 320, 360), v('5kg', 1520, 1650)], { brand: 'Aromatic', rating: 4.6, reviews: 142 }),
+  mk('rice-najirshail', 'Najirshail Rice', 'নাজিরশাইল চাল', 'rice', 'Loose Rice', '🌾',
+    [v('1kg', 78, 85), v('5kg', 380, 420)], { brand: 'Home Bites', rating: 4.5, reviews: 210 }),
+  mk('daal-masoor', 'Masoor Daal', 'মসুর ডাল', 'daal', 'Loose Daal', '🫘',
+    [v('500gm', 70, 80), v('1kg', 135, 155), v('2kg', 260, 300)],
+    { brand: 'Home Bites', tags: ['top-seller'], rating: 4.8, reviews: 298 }),
+  mk('daal-mug', 'Mug Daal', 'মুগ ডাল', 'daal', 'Packed Daal', '🫘',
+    [v('500gm', 110, 125), v('1kg', 210, 235)], { brand: 'Pran', rating: 4.7, reviews: 164 }),
+  mk('daal-chola', 'Chola Boot', 'ছোলা বুট', 'daal', 'Loose Daal', '🫘',
+    [v('1kg', 110, 120)], { brand: 'Home Bites', rating: 4.6, reviews: 96 }),
+  mk('daal-motor', 'Motor Daal', 'মটর ডাল', 'daal', 'Loose Daal', '🫛',
+    [v('1kg', 125, 140)], { brand: 'Home Bites', rating: 4.5, reviews: 74 }),
+  mk('oil-soybean', 'Fresh Refined Soybean Oil', 'ফ্রেশ সয়াবিন তেল', 'oil', 'Soybean Oil', '🫗',
+    [v('1L', 205, 220), v('2L', 400, 430), v('5L', 980, 1050)],
+    { brand: 'Fresh', tags: ['most-picked'], rating: 4.9, reviews: 512 }),
+  mk('oil-mustard', 'Shandon Mustard Oil', 'সন্দন সরিষার তেল', 'oil', 'Mustard Oil', '🫗',
+    [v('500ml', 175, 195), v('1L', 320, 355)], { brand: 'Shandon', rating: 4.8, reviews: 187 }),
+  mk('oil-olive', 'Borges Extra Virgin Olive Oil', 'বোর্হেস অলিভ অয়েল', 'oil', 'Olive Oil', '🫒',
+    [v('250ml', 490, 540), v('500ml', 890, 980)], { brand: 'Borges', rating: 4.7, reviews: 92 }),
+  mk('oil-ricebran', 'Kibria Rice Bran Oil', 'কিবরিয়া রাইস ব্রান তেল', 'oil', 'Rice Bran Oil', '🌾',
+    [v('1L', 290, 320), v('5L', 1400, 1550)], { brand: 'Kibria', rating: 4.6, reviews: 118 }),
+  mk('oil-sunflower', 'Fresh Sunflower Oil', 'ফ্রেশ সানফ্লাওয়ার তেল', 'oil', 'Sunflower Oil', '🌻',
+    [v('1L', 245, 265), v('5L', 1180, 1290)], { brand: 'Fresh', rating: 4.7, reviews: 138 }),
+  mk('spice-turmeric', 'Radhuni Turmeric Powder', 'রাধুনী হলুদ গুঁড়া', 'spices', 'Regular Spice', '🌿',
+    [v('100gm', 42, 50), v('200gm', 80, 95), v('500gm', 190, 220)],
+    { brand: 'Radhuni', tags: ['top-seller'], rating: 4.8, reviews: 274 }),
+  mk('spice-chili', 'Radhuni Chili Powder', 'রাধুনী মরিচ গুঁড়া', 'spices', 'Regular Spice', '🌶️',
+    [v('100gm', 48, 55), v('500gm', 210, 240)], { brand: 'Radhuni', rating: 4.8, reviews: 196 }),
+  mk('spice-cumin', 'Whole Cumin (Jeera)', 'জিরা', 'spices', 'Wholespice', '🫙',
+    [v('100gm', 95, 110), v('250gm', 225, 250)], { brand: 'Home Bites', rating: 4.7, reviews: 86 }),
+  mk('spice-garam', 'Pran Garam Masala', 'প্রাণ গরম মসলা', 'spices', 'Wholespice', '🧂',
+    [v('50gm', 65, 75)], { brand: 'Pran', rating: 4.6, reviews: 128 }),
+  mk('atta-fresh', 'Fresh Atta', 'ফ্রেশ আটা', 'atta', 'Atta', '🌾',
+    [v('2kg', 125, 140), v('5kg', 300, 330)], { brand: 'Fresh', tags: ['most-picked'], rating: 4.7, reviews: 302 }),
+  mk('maida-pillsbury', 'Pillsbury Maida', 'পিলসবারি ময়দা', 'atta', 'Maida', '🥖',
+    [v('1kg', 85, 95)], { brand: 'Pillsbury', rating: 4.5, reviews: 76 }),
+  mk('suji-teer', 'Teer Suji', 'তীর সুজি', 'atta', 'Suji', '🥣',
+    [v('500gm', 60, 70)], { brand: 'Teer', rating: 4.6, reviews: 68 }),
+  mk('sugar-fresh', 'Fresh Sugar', 'ফ্রেশ চিনি', 'salt-sugar', 'Sugar', '🍬',
+    [v('1kg', 132, 140), v('5kg', 650, 690)], { brand: 'Fresh', rating: 4.8, reviews: 224 }),
+  mk('salt-bashundhara', 'Bashundhara Salt', 'বসুন্ধরা লবণ', 'salt-sugar', 'Salt', '🧂',
+    [v('1kg', 38, 45)], { brand: 'Bashundhara', rating: 4.7, reviews: 310 }),
+  mk('veg-potato', 'Potato (Alu)', 'আলু', 'vegetables', 'Fresh Vegetables', '🥔',
+    [v('1kg', 32, 38), v('5kg', 155, 175)],
+    { brand: 'Home Bites', tags: ['most-picked'], rating: 4.8, reviews: 640 }),
+  mk('veg-onion', 'Onion (Piyaj)', 'পেঁয়াজ', 'vegetables', 'Fresh Vegetables', '🧅',
+    [v('1kg', 68, 78), v('5kg', 330, 370)], { brand: 'Home Bites', rating: 4.6, reviews: 488 }),
+  mk('veg-chilli', 'Green Chilli', 'কাঁচা মরিচ', 'vegetables', 'Fresh Vegetables', '🌶️',
+    [v('250gm', 25, 30)], { brand: 'Home Bites', minQty: 2, rating: 4.7, reviews: 316 }),
+  mk('veg-tomato', 'Tomato', 'টমেটো', 'vegetables', 'Fresh Vegetables', '🍅',
+    [v('500gm', 45, 55)], { brand: 'Home Bites', rating: 4.5, reviews: 154 }),
+  mk('egg-farm', 'Farm Eggs', 'ফার্মের ডিম', 'eggs', 'Farm Eggs', '🥚',
+    [v('6 pcs', 70, 78), v('12 pcs', 135, 150), v('30 pcs', 330, 360)],
+    { brand: 'Kazi Farms', tags: ['most-picked', 'top-seller'], rating: 4.9, reviews: 724 }),
+  mk('egg-deshi', 'Deshi Eggs', 'দেশি ডিম', 'eggs', 'Deshi Eggs', '🥚',
+    [v('6 pcs', 125, 140), v('12 pcs', 240, 265)], { brand: 'Local Farm', rating: 4.8, reviews: 208 }),
+  mk('tea-ispahani', 'Ispahani Mirzapore Tea', 'ইস্পাহানি মির্জাপুর চা', 'tea', 'Black Tea', '🍵',
+    [v('200gm', 125, 140), v('400gm', 235, 260), v('1kg', 545, 590)],
+    { brand: 'Ispahani', tags: ['top-seller'], rating: 4.9, reviews: 386 }),
+  mk('tea-taaza', 'Taaza Black Tea', 'তাজা ব্ল্যাক টি', 'tea', 'Black Tea', '🍵',
+    [v('400gm', 195, 215)], { brand: 'Taaza', rating: 4.7, reviews: 178 }),
+  mk('tea-green', 'Kazaar Green Tea', 'কাজার গ্রিন টি', 'tea', 'Green Tea', '🍃',
+    [v('25 bags', 145, 165)], { brand: 'Kazaar', rating: 4.6, reviews: 94 }),
+  mk('tea-flavored', 'Lipton Flavored Tea', 'লিপটন ফ্লেভারড টি', 'tea', 'Flavored Tea', '🫖',
+    [v('25 bags', 210, 235)], { brand: 'Lipton', rating: 4.7, reviews: 132 }),
+  mk('milk-powder-fresh', 'Fresh Full Cream Milk Powder', 'ফ্রেশ ফুল ক্রিম গুঁড়া দুধ', 'powder-milk', 'Full Cream Milk', '🥛',
+    [v('250gm', 205, 220), v('500gm', 390, 420), v('1kg', 760, 810)],
+    { brand: 'Fresh', tags: ['top-seller'], rating: 4.8, reviews: 342 }),
+  mk('milk-nido', 'Nido Powder Milk', 'নিডো পাউডার মিল্ক', 'powder-milk', 'Full Cream Milk', '🥛',
+    [v('350gm', 520, 560)], { brand: 'Nestlé', rating: 4.8, reviews: 214 }),
+  mk('milk-uht-milkvita', 'Milkvita UHT Milk', 'মিল্কভিটা তরল দুধ', 'uht-milk', 'UHT Milk', '🧃',
+    [v('200ml', 30, 35), v('1L', 110, 120)], { brand: 'Milkvita', rating: 4.7, reviews: 278 }),
+  mk('milk-uht-aarong', 'Aarong UHT Milk', 'আড়ং তরল দুধ', 'uht-milk', 'UHT Milk', '🥛',
+    [v('1L', 120, 135)], { brand: 'Aarong', rating: 4.8, reviews: 156 }),
+  mk('noodles-maggi', 'Maggi 2-Minute Noodles', 'ম্যাগি টু মিনিট নুডলস', 'noodles', 'Instant Noodles', '🍜',
+    [v('4 pack', 100, 110), v('8 pack', 190, 210)],
+    { brand: 'Maggi', deal: 'B1G1', tags: ['most-picked'], rating: 4.8, reviews: 604 }),
+  mk('noodles-cocola', 'Cocola Noodles', 'কোকোলা নুডলস', 'noodles', 'Instant Noodles', '🍜',
+    [v('8 pack', 165, 185)], { brand: 'Cocola', rating: 4.5, reviews: 232 }),
+  mk('noodles-pasta', 'Saporito Pasta', 'সাপোরিটো পাস্তা', 'noodles', 'Pasta', '🍝',
+    [v('500gm', 120, 140)], { brand: 'Saporito', rating: 4.6, reviews: 58 }),
+  mk('noodles-macaroni', 'Saporito Macaroni', 'সাপোরিটো ম্যাকারনি', 'noodles', 'Macaroni', '🍝',
+    [v('500gm', 95, 110)], { brand: 'Saporito', rating: 4.5, reviews: 44 }),
+  mk('frozen-paratha', 'Bikrampur Frozen Paratha', 'বিক্রমপুর ফ্রোজেন পরোটা', 'frozen', 'Paratha & Roti', '🫓',
+    [v('8 pcs', 160, 180), v('20 pcs', 380, 420)],
+    { brand: 'Bikrampur', tags: ['most-picked'], rating: 4.8, reviews: 418 }),
+  mk('frozen-samosa', 'Chicken Samosa', 'চিকেন সমুচা', 'frozen', 'Samosa', '🥟',
+    [v('10 pcs', 220, 250)], { brand: 'Home Bites', rating: 4.6, reviews: 96 }),
+  mk('biscuit-oreo', 'Oreo Biscuit', 'ওরিও বিস্কুট', 'biscuits', 'Cream Biscuit', '🍪',
+    [v('120gm', 45, 50)], { brand: 'Oreo', rating: 4.8, reviews: 264 }),
+  mk('biscuit-toast', 'Danish Toast Biscuit', 'ড্যানিশ টোস্ট বিস্কুট', 'biscuits', 'Toast Biscuit', '🫓',
+    [v('300gm', 95, 110)], { brand: 'Danish', rating: 4.6, reviews: 142 }),
+  mk('chips-kurkure', 'Kurkure Masala Munch', 'কার্কুরে মসলা মাঞ্চ', 'chips-pretzels', 'Chips', '🍟',
+    [v('70gm', 30, 35)], { brand: 'Kurkure', rating: 4.6, reviews: 388 }),
+  mk('chips-lays', 'Lay’s Classic Chips', 'লেইস ক্লাসিক চিপস', 'chips-pretzels', 'Chips', '🥔',
+    [v('55gm', 40, 45)], { brand: 'Lay’s', rating: 4.7, reviews: 412 }),
+  mk('honey-natural', 'Nature’s Pure Honey', 'খাঁটি প্রাকৃতিক মধু', 'honey', 'Pure Honey', '🍯',
+    [v('250gm', 400, 450), v('500gm', 750, 850)],
+    { brand: 'Home Bites', tags: ['top-seller'], rating: 4.9, reviews: 186 }),
+  mk('bread-fresh', 'Fresh Milk Bread', 'ফ্রেশ মিল্ক ব্রেড', 'breads', 'Loaf & Buns', '🍞',
+    [v('500gm', 60, 65)], { brand: 'Fresh', rating: 4.7, reviews: 352 }),
+  mk('yogurt-fresh', 'Fresh Sweet Yogurt', 'ফ্রেশ মিষ্টি দই', 'yogurt', 'Sweet Yogurt', '🍶',
+    [v('500gm', 120, 140)], { brand: 'Fresh', rating: 4.8, reviews: 198 }),
+  mk('clean-surf', 'Surf Excel Detergent Powder', 'সার্ফ এক্সেল ডিটারজেন্ট', 'home-cleaning', 'Detergent', '🧺',
+    [v('500gm', 130, 145), v('1kg', 245, 270)],
+    { brand: 'Unilever', tags: ['most-picked'], rating: 4.8, reviews: 326 }),
+  mk('clean-vim', 'Vim Dishwash Bar', 'ভিম ডিশওয়াশ বার', 'home-cleaning', 'Dishwash', '🧽',
+    [v('3 pcs', 60, 70)], { brand: 'Unilever', rating: 4.7, reviews: 240 }),
+  mk('clean-harpic', 'Harpic Toilet Cleaner', 'হারপিক টয়লেট ক্লিনার', 'home-cleaning', 'Toilet Cleaner', '🚽',
+    [v('500ml', 145, 165)], { brand: 'Reckitt', rating: 4.7, reviews: 118 }),
+  mk('clean-lizol', 'Lizol Floor Cleaner', 'লাইজল ফ্লোর ক্লিনার', 'home-cleaning', 'Floor Cleaner', '🧴',
+    [v('500ml', 165, 185)], { brand: 'Reckitt', rating: 4.6, reviews: 86 }),
+  mk('himalaya-facewash', 'Himalaya Purifying Neem Face Wash', 'হিমালয়া নিম ফেসওয়াশ', 'personal-care', 'Face Wash', '🧴',
+    [v('50ml', 150, 170), v('150ml', 320, 350)],
+    { brand: 'Himalaya', tags: ['top-seller'], rating: 4.8, reviews: 288 }),
+  mk('himalaya-lotion', 'Himalaya Nourishing Body Lotion', 'হিমালয়া বডি লোশন', 'personal-care', 'Body Lotion', '🧴',
+    [v('200ml', 320, 350), v('400ml', 480, 520)], { brand: 'Himalaya', rating: 4.7, reviews: 132 }),
+  mk('himalaya-shampoo', 'Himalaya Anti-Hair Fall Shampoo', 'হিমালয়া অ্যান্টি-হেয়ারফল শ্যাম্পু', 'shampoo', 'Shampoo', '🧴',
+    [v('180ml', 240, 270), v('400ml', 420, 470)], { brand: 'Himalaya', rating: 4.6, reviews: 164 }),
+  mk('uni-lifebuoy', 'Lifebuoy Soap (Pack of 3)', 'লাইফবয় সাবান (৩ পিস)', 'personal-care', 'Soap', '🧼',
+    [v('3 pcs', 145, 165)], { brand: 'Unilever', deal: 'B2G1', rating: 4.6, reviews: 208 }),
+  mk('uni-lux', 'Lux Soft Glow Soap', 'লাক্স সফট গ্লো সাবান', 'personal-care', 'Soap', '🌸',
+    [v('100gm', 55, 65)], { brand: 'Unilever', rating: 4.7, reviews: 302 }),
+  mk('uni-dove', 'Dove Intense Repair Shampoo', 'ডাভ ইনটেন্স রিপেয়ার শ্যাম্পু', 'shampoo', 'Shampoo', '🧴',
+    [v('340ml', 465, 520)], { brand: 'Unilever', rating: 4.8, reviews: 248 }),
+  mk('uni-closeup', 'Closeup Toothpaste', 'ক্লোজআপ টুথপেস্ট', 'personal-care', 'Oral Care', '🪥',
+    [v('150gm', 135, 150)], { brand: 'Unilever', rating: 4.7, reviews: 186 }),
+  mk('uni-knorr', 'Knorr Chicken Soup', 'নর চিকেন স্যুপ', 'soup', 'Soup Packets', '🥣',
+    [v('45gm', 60, 70)], { brand: 'Unilever', rating: 4.5, reviews: 64 }),
+  mk('baby-cerelac', 'Cerelac Baby Food', 'সেরেল্যাক বেবি ফুড', 'baby', 'Baby Food', '🍼',
+    [v('350gm', 480, 520)], { brand: 'Nestlé', rating: 4.8, reviews: 142 }),
+  mk('perfume-wildstone', 'Wild Stone Body Spray', 'ওয়াইল্ড স্টোন বডি স্প্রে', 'fashion', 'Body Spray & Perfume', '🌬️',
+    [v('120ml', 320, 380)], { brand: 'Wild Stone', rating: 4.6, reviews: 188 }),
+  mk('perfume-fogg', 'Fogg Scent Impressio', 'ফগ বডি স্প্রে', 'fashion', 'Body Spray & Perfume', '🌬️',
+    [v('150ml', 450, 499)], { brand: 'Fogg', rating: 4.7, reviews: 126 }),
+  mk('perfume-denver', 'Denver Body Spray', 'ডেনভার বডি স্প্রে', 'fashion', 'Body Spray & Perfume', '🌬️',
+    [v('165ml', 390, 440)], { brand: 'Denver', rating: 4.5, reviews: 96 }),
+  mk('sauce-tomato', 'Pran Tomato Sauce', 'প্রাণ টমেটো সস', 'sauces', 'Tomato Sauce', '🥫',
+    [v('340gm', 95, 110)], { brand: 'Pran', rating: 4.6, reviews: 114 }),
+  mk('sauce-pickle', 'Pran Mango Pickle', 'প্রাণ আমের আচার', 'sauces-pickles', 'Pickle', '🫙',
+    [v('400gm', 140, 160)], { brand: 'Pran', rating: 4.7, reviews: 88 }),
+  mk('coffee-nescafe', 'Nescafé Classic Coffee', 'নেসক্যাফে ক্লাসিক কফি', 'coffee', 'Instant Coffee', '☕',
+    [v('50gm', 320, 350)], { brand: 'Nestlé', rating: 4.8, reviews: 176 }),
+  mk('icecream-polar', 'Polar Vanilla Ice Cream', 'পোলার ভ্যানিলা আইসক্রিম', 'ice-cream', 'Tubs & Sticks', '🍦',
+    [v('500ml', 220, 250)], { brand: 'Polar', rating: 4.6, reviews: 134 }),
+  mk('juice-fresh', 'Fresh Mango Juice', 'ফ্রেশ আমের জুস', 'juice', 'Fruit Juice', '🧃',
+    [v('1L', 135, 150)], { brand: 'Fresh', rating: 4.6, reviews: 148 }),
+  mk('drink-coke', 'Coca-Cola', 'কোকা-কোলা', 'soft-drinks', 'Soft Drinks', '🥤',
+    [v('500ml', 45, 50), v('1.25L', 95, 105)], { brand: 'Coca-Cola', rating: 4.7, reviews: 244 }),
+  mk('drink-sprite', 'Sprite', 'স্প্রাইট', 'soft-drinks', 'Soft Drinks', '🥤',
+    [v('1.25L', 95, 105)], { brand: 'Sprite', rating: 4.6, reviews: 168 }),
+  mk('fish-rui', 'Fresh Rui Fish', 'তাজা রুই মাছ', 'fish', 'Fresh Fish', '🐟',
+    [v('1kg', 380, 420)], { brand: 'Home Bites', rating: 4.7, reviews: 92 }),
+  mk('meat-chicken', 'Broiler Chicken', 'ব্রয়লার মুরগি', 'meat', 'Chicken', '🍗',
+    [v('1kg', 195, 215)], { brand: 'Home Bites', rating: 4.5, reviews: 118 }),
+  mk('fruit-apple', 'Apple (China)', 'আপেল (চায়না)', 'fruits', 'Fresh Fruits', '🍎',
+    [v('1kg', 280, 310)], { brand: 'Home Bites', rating: 4.6, reviews: 132 }),
+  mk('fruit-banana', 'Banana (Sagor)', 'সাগর কলা', 'fruits', 'Fresh Fruits', '🍌',
+    [v('1 dozen', 95, 110)], { brand: 'Home Bites', rating: 4.7, reviews: 208 }),
+  mk('cereal-cornflakes', 'Corn Flakes', 'কর্ন ফ্লেক্স', 'cereals', 'Corn Flakes', '🥣',
+    [v('250gm', 290, 320)], { brand: 'Kellogg’s', rating: 4.6, reviews: 72 }),
+  mk('bake-cocoa', 'Cocoa Powder', 'কোকো পাউডার', 'baking', 'Baking Powder & Cocoa', '🧁',
+    [v('100gm', 130, 150)], { brand: 'Home Bites', rating: 4.5, reviews: 42 }),
+  mk('butter-fresh', 'Fresh Butter', 'ফ্রেশ বাটার', 'butter', 'Butter & Spread', '🧈',
+    [v('200gm', 280, 310)], { brand: 'Fresh', rating: 4.7, reviews: 86 }),
+  mk('candy-dairy', 'Dairy Milk Chocolate', 'ডেইরি মিল্ক চকলেট', 'candy-chocolate', 'Chocolate', '🍫',
+    [v('45gm', 90, 100)], { brand: 'Cadbury', rating: 4.8, reviews: 196 }),
+  mk('toy-blocks', 'Kids Building Blocks', 'কিডস বিল্ডিং ব্লকস', 'toys', 'Toys', '🧸',
+    [v('1 set', 450, 520)], { brand: 'Home Bites', rating: 4.6, reviews: 34 }),
+  mk('fashion-panjabi', 'Cotton Panjabi', 'কটন পাঞ্জাবি', 'fashion', 'Panjabi', '👕',
+    [v('1 pc', 1250, 1500)], { brand: 'Home Bites', rating: 4.5, reviews: 28 }),
+  mk('cond-sunsilk', 'Sunsilk Conditioner', 'সানসিল্ক কন্ডিশনার', 'conditioners', 'Conditioner', '💧',
+    [v('200ml', 240, 270)], { brand: 'Unilever', rating: 4.6, reviews: 112 }),
+];
+
+const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+export const byIds = (ids) => ids.map((id) => PRODUCT_BY_ID[id]).filter(Boolean);
+
+/* Hero slider, service strip                                          */
+/* ------------------------------------------------------------------ */
+
+export const HERO_SLIDES = [
+  {
+    id: 'hero-delivery',
+    eyebrow: { en: 'Sylhet’s own grocery store', bn: 'সিলেটের নিজস্ব বাজার' },
+    title: { en: 'Your daily bazar, at your door in 60 minutes', bn: 'দৈনন্দিন বাজার, ৬০ মিনিটেই আপনার দরজায়' },
+    text: {
+      en: 'Fresh vegetables, rice, oil and every household essential — hand-picked from our Sylhet outlets.',
+      bn: 'তাজা সবজি, চাল, তেল আর সংসারের সব প্রয়োজনীয় জিনিস — সিলেটের আউটলেট থেকে বাছাই করা।',
+    },
+    primary: { en: 'Shop Deals', bn: 'ডিল কিনুন' },
+    secondary: { en: 'Browse Departments', bn: 'সব বিভাগ দেখুন' },
+    badge: { en: 'Free delivery over ৳1500', bn: '৳১৫০০+ অর্ডারে ফ্রি ডেলিভারি' },
+    stat: { value: '60', unit: { en: 'min delivery', bn: 'মিনিটে ডেলিভারি' } },
+    image: '/images/banners/hero-delivery.webp',
+    gradient: 'from-brand-800 via-brand-700 to-emerald-600',
+    glow: 'bg-lime-300/30',
+  },
+  {
+    id: 'hero-winter',
+    eyebrow: { en: 'Winter Essentials', bn: 'শীতের বিশেষ বাজার' },
+    title: { en: 'Pure honey, date gur, dry fish & winter staples', bn: 'খাঁটি মধু, খেজুর গুড়, শুঁটকি ও শীতের বাজার' },
+    text: {
+      en: 'Hand-selected seasonal items, spices and daily groceries delivered fresh to your doorstep.',
+      bn: 'সিজনাল কালেকশন, মসলা ও নিত্যপ্রয়োজনীয় গ্রোসারি এখন হাতের নাগালে।',
+    },
+    primary: { en: 'Explore Winter Picks', bn: 'সিজনাল পণ্য দেখুন' },
+    secondary: { en: 'View All Items', bn: 'সব পণ্য দেখুন' },
+    badge: { en: 'Freshly Stocked', bn: 'নতুন স্টক এসেছে' },
+    stat: { value: '100%', unit: { en: 'quality checked', bn: 'মান যাচাইকৃত' } },
+    image: '/images/banners/hero-winter.webp',
+    gradient: 'from-emerald-900 via-brand-800 to-teal-700',
+    glow: 'bg-amber-300/25',
+  },
+];
+export const SERVICE_FEATURES = [
+  {
+    id: 'fast-delivery',
+    icon: 'truck',
+    title: { en: '60-Min Delivery', bn: '৬০ মিনিটে ডেলিভারি' },
+    text: { en: 'Fast doorstep delivery across Sylhet', bn: 'সিলেটজুড়ে দ্রুত হোম ডেলিভারি' },
+    image: '/images/services/fast-delivery.webp',
+  },
+  {
+    id: 'fresh-quality',
+    icon: 'shield',
+    title: { en: 'Fresh & Hygienic', bn: 'তাজা ও মানসম্মত' },
+    text: { en: 'Hand-picked daily groceries & produce', bn: 'প্রতিদিনের বাছাই করা তাজা পণ্য' },
+    image: '/images/services/fresh-quality.webp',
+  },
+  {
+    id: 'easy-payment',
+    icon: 'card',
+    title: { en: 'Easy Payment', bn: 'সহজ পেমেন্ট' },
+    text: { en: 'COD, bKash, Nagad & cards accepted', bn: 'ক্যাশ অন ডেলিভারি, বিকাশ, নগদ ও কার্ড' },
+    image: '/images/services/easy-payment.webp',
+  },
+  {
+    id: 'support-helpline',
+    icon: 'headset',
+    title: { en: '8am – 10pm Support', bn: 'সকাল ৮টা – রাত ১০টা সাপোর্ট' },
+    text: { en: 'Call or WhatsApp 01759945057', bn: 'কল বা হোয়াটসঅ্যাপ ০১৭৫৯৯৪৫০৫৭' },
+    image: '/images/services/support-helpline.webp',
+  },
+];
