@@ -98,8 +98,8 @@ export default function Navbar({
     <>
       {/* Top utility strip: Red - Green - Red */}
       <div className="border-b border-white/15 bg-gradient-to-r from-red-800 via-green-700 to-red-800 text-white">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-3 py-1.5 text-[11px] sm:px-5">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-1.5 text-[10.5px] sm:px-5 sm:text-[11px]">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <SparkleIcon className="h-3.5 w-3.5 shrink-0 text-amber-300" />
             <span className="truncate font-medium text-white/95">
               {tr(lang, 'tagline')}
@@ -111,7 +111,7 @@ export default function Navbar({
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <a
               href={`tel:${HELPLINE.phone}`}
               className="hidden items-center gap-1 font-semibold text-amber-200 transition hover:text-white sm:inline-flex"
@@ -121,7 +121,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenOrders}
-              className="rounded-full px-2 py-0.5 font-semibold text-white/90 transition hover:bg-white/15 hover:text-white"
+              className="whitespace-nowrap rounded-full px-2 py-0.5 font-semibold text-white/90 transition hover:bg-white/15 hover:text-white"
             >
               {tr(lang, 'trackOrder')}
             </button>
@@ -132,7 +132,7 @@ export default function Navbar({
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={lang === code}
-                  className={`rounded-full px-2 py-0.5 text-[10.5px] font-bold transition ${
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold transition ${
                     lang === code ? 'bg-white text-green-900 shadow-sm' : 'text-white/85 hover:text-white'
                   }`}
                 >
@@ -148,7 +148,7 @@ export default function Navbar({
       <header className="sticky top-0 z-40 shadow-[0_8px_28px_-16px_rgba(127,29,29,0.55)]">
         <div className="bg-gradient-to-r from-red-700 via-green-700 to-red-700 text-white">
           <div className="mx-auto max-w-[1440px] px-3 sm:px-5">
-            <div className="flex items-center gap-2.5 py-2.5 sm:gap-3">
+            <div className="flex items-center gap-2 py-2 sm:gap-3 sm:py-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -156,7 +156,7 @@ export default function Navbar({
                   onOpenSidebar?.();
                 }}
                 aria-label={tr(lang, 'allDepartments')}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur transition hover:border-white/50 hover:bg-white/20"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur transition hover:border-white/50 hover:bg-white/20 sm:h-10 sm:w-10"
               >
                 <MenuIcon className="h-5 w-5" />
               </button>
@@ -167,13 +167,13 @@ export default function Navbar({
                   close();
                   onHome?.();
                 }}
-                className="shrink-0 rounded-xl bg-white/95 px-2.5 py-1 shadow-sm transition hover:bg-white"
+                className="flex shrink-0 items-center rounded-xl bg-white/95 px-2 py-1 shadow-sm transition hover:bg-white sm:px-2.5"
                 aria-label="Home Bites home"
               >
-                <Logo className="h-8 sm:h-9" />
+                <Logo className="h-7 w-auto sm:h-9" />
               </button>
 
-              {/* Delivery / pickup + area & slot dropdowns */}
+              {/* Desktop delivery / pickup + area & slot dropdowns */}
               <div className="ml-1 hidden items-center gap-1.5 lg:flex">
                 <div className="flex rounded-full bg-black/20 p-0.5 ring-1 ring-white/20">
                   {[
@@ -313,7 +313,7 @@ export default function Navbar({
                 </div>
               </div>
 
-              {/* Search */}
+              {/* Desktop Search */}
               <form
                 onSubmit={(event) => {
                   event.preventDefault();
@@ -353,7 +353,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenCart}
-                  className="relative flex items-center gap-2 rounded-full border border-white/30 bg-white py-2 pl-3 pr-3 text-green-900 shadow-soft transition hover:bg-amber-50 active:scale-[.98] sm:pr-4"
+                  className="relative flex items-center gap-2 rounded-full border border-white/30 bg-white py-1.5 pl-2.5 pr-2.5 text-green-900 shadow-soft transition hover:bg-amber-50 active:scale-[.98] sm:py-2 sm:pl-3 sm:pr-4"
                   aria-label={`${tr(lang, 'cart')} · ${cartCount} ${tr(lang, 'items')}`}
                 >
                   <span className="relative">
@@ -390,18 +390,18 @@ export default function Navbar({
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder={tr(lang, 'searchPlaceholder')}
                   aria-label={tr(lang, 'search')}
-                  className="h-10 w-full rounded-full border border-white/40 bg-white/95 pl-10 pr-20 text-[12.5px] font-medium text-ink placeholder:font-normal placeholder:text-ink/45 focus:border-white focus:bg-white focus:ring-4 focus:ring-amber-300/30"
+                  className="h-9.5 w-full rounded-full border border-white/40 bg-white/95 pl-10 pr-20 text-[12px] font-medium text-ink placeholder:font-normal placeholder:text-ink/45 focus:border-white focus:bg-white focus:ring-4 focus:ring-amber-300/30"
                 />
                 <button
                   type="submit"
-                  className="absolute right-1 top-1 flex h-8 items-center rounded-full bg-gradient-to-r from-red-600 via-green-700 to-red-600 px-3 text-[11px] font-bold text-white"
+                  className="absolute right-1 top-1 flex h-7.5 items-center rounded-full bg-gradient-to-r from-red-600 via-green-700 to-red-600 px-3 text-[11px] font-bold text-white"
                 >
                   {tr(lang, 'search')}
                 </button>
               </form>
 
               <div className="flex items-center gap-1.5">
-                <div className="flex rounded-full bg-black/20 p-0.5 ring-1 ring-white/20">
+                <div className="flex shrink-0 rounded-full bg-black/20 p-0.5 ring-1 ring-white/20">
                   {[
                     { id: 'delivery', label: tr(lang, 'delivery') },
                     { id: 'pickup', label: tr(lang, 'pickup') },
@@ -421,7 +421,7 @@ export default function Navbar({
                 </div>
 
                 {/* Mobile Area Dropdown */}
-                <div className="relative flex-1">
+                <div className="relative min-w-0 flex-1">
                   <button
                     type="button"
                     onClick={() => setMenu(menu === 'area' ? null : 'area')}
@@ -437,7 +437,7 @@ export default function Navbar({
                   {menu === 'area' && (
                     <>
                       <div className="fixed inset-0 z-30" onClick={close} />
-                      <div className="absolute left-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
+                      <div className="absolute left-0 top-full z-50 mt-2 w-60 max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
                         <div className="bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
                           {tr(lang, 'deliverTo')}
                         </div>
@@ -463,7 +463,7 @@ export default function Navbar({
                 </div>
 
                 {/* Mobile Slot Dropdown */}
-                <div className="relative flex-1">
+                <div className="relative min-w-0 flex-1">
                   <button
                     type="button"
                     onClick={() => setMenu(menu === 'slot' ? null : 'slot')}
@@ -479,7 +479,7 @@ export default function Navbar({
                   {menu === 'slot' && (
                     <>
                       <div className="fixed inset-0 z-30" onClick={close} />
-                      <div className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
+                      <div className="absolute right-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
                         <div className="bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
                           {tr(lang, 'timeSlot')}
                         </div>
@@ -510,14 +510,14 @@ export default function Navbar({
 
         {/* Bottom nav strip with Red-Green-Red mix + All Departments Dropdown */}
         <div className="relative border-b border-red-200/60 bg-gradient-to-r from-red-50 via-green-50 to-red-50">
-          <div className="mx-auto flex max-w-[1440px] items-center gap-6 overflow-x-auto px-3 py-2.5 no-scrollbar sm:px-5 lg:gap-7">
+          <div className="mx-auto flex max-w-[1440px] items-center gap-3.5 overflow-x-auto px-3 py-2 no-scrollbar sm:gap-5 sm:px-5 sm:py-2.5 lg:gap-7">
             {/* All Departments Button */}
             <button
               type="button"
               onClick={() => setMenu(menu === 'departments' ? null : 'departments')}
-              className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3.5 py-1.5 text-[13.5px] font-bold tracking-wide text-white shadow-sm transition hover:brightness-110"
+              className="group relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3 py-1.5 text-[12px] font-bold tracking-wide text-white shadow-sm transition hover:brightness-110 sm:gap-2 sm:px-3.5 sm:text-[13.5px]"
             >
-              <MenuIcon className="h-4 w-4 text-amber-200" />
+              <MenuIcon className="h-3.5 w-3.5 text-amber-200 sm:h-4 sm:w-4" />
               <span>{tr(lang, 'allDepartments')}</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 text-white/90 transition-transform duration-200 ${
@@ -528,7 +528,7 @@ export default function Navbar({
 
             <nav
               aria-label="Primary navigation"
-              className="flex shrink-0 items-center gap-5 lg:gap-6"
+              className="flex shrink-0 items-center gap-3.5 sm:gap-5 lg:gap-6"
             >
               {EXTRA_NAV_LINKS.map((link) => {
                 const isActive =
@@ -541,7 +541,7 @@ export default function Navbar({
                     key={link.id}
                     type="button"
                     onClick={() => handleExtraNav(link)}
-                    className={`relative shrink-0 py-1 text-[14.5px] font-semibold transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-gradient-to-r after:from-red-600 after:via-green-600 after:to-red-600 after:transition-all after:duration-200 ${
+                    className={`relative shrink-0 whitespace-nowrap py-1 text-[13px] font-semibold transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-gradient-to-r after:from-red-600 after:via-green-600 after:to-red-600 after:transition-all after:duration-200 sm:text-[14.5px] ${
                       isActive
                         ? 'font-bold text-red-700 after:w-full'
                         : 'text-ink/85 hover:text-green-800 after:w-0 hover:after:w-full'
@@ -558,7 +558,7 @@ export default function Navbar({
           {menu === 'departments' && (
             <>
               <div className="fixed inset-0 z-30" onClick={close} />
-              <div className="absolute left-3 top-full z-50 mt-1.5 w-72 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop sm:left-5">
+              <div className="absolute left-3 top-full z-50 mt-1.5 w-72 max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop sm:left-5">
                 <div className="flex items-center justify-between bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3.5 py-2 text-white">
                   <span className="text-[11px] font-bold uppercase tracking-wider">
                     {tr(lang, 'allDepartments')}
