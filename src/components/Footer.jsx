@@ -27,12 +27,16 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
   };
 
   return (
-    <footer className="mt-10 bg-brand-950 text-white">
+    <footer className="relative mt-10 overflow-hidden border-t-4 border-red-600 bg-gradient-to-b from-emerald-950 via-green-950 to-[#071d14] text-white">
+      {/* Subtle red & emerald glow accents */}
+      <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-red-600/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl" />
+
       {/* Top strip */}
-      <div className="border-b border-white/10">
+      <div className="relative border-b border-emerald-400/15 bg-black/20">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-center gap-2 text-[12px] text-white/70">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-lime-400/15 text-lime-300">
+          <div className="flex items-center gap-2.5 text-[12px] text-emerald-50/85">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-red-600/25 text-red-400 ring-1 ring-red-500/40">
               <ClockIcon className="h-4 w-4" />
             </span>
             {pick(lang, {
@@ -42,20 +46,20 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
           </div>
           <a
             href={`tel:${HELPLINE.phone}`}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[12px] font-bold text-white transition hover:bg-white/15"
+            className="inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-[12px] font-bold text-white shadow-sm shadow-red-950/50 transition hover:bg-red-500"
           >
-            <PhoneIcon className="h-3.5 w-3.5 text-lime-300" />
+            <PhoneIcon className="h-3.5 w-3.5 text-white" />
             {tr(lang, 'helpTitle')} · {HELPLINE.phone}
           </a>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10">
+      <div className="relative mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Brand */}
           <div>
             <Logo light className="h-11" />
-            <p className="mt-3 max-w-sm text-[12px] leading-relaxed text-white/55">
+            <p className="mt-3 max-w-sm text-[12px] leading-relaxed text-emerald-100/70">
               {tr(lang, 'aboutBrand')}
             </p>
 
@@ -65,19 +69,19 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
                   key={index}
                   href="#top"
                   aria-label="Home Bites social"
-                  className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-white/65 transition hover:border-lime-300/50 hover:bg-white/10 hover:text-lime-300"
+                  className="grid h-8 w-8 place-items-center rounded-full border border-emerald-400/25 bg-white/5 text-emerald-100/80 transition hover:border-red-500/60 hover:bg-red-600 hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
               ))}
-              <span className="ml-1 text-[10.5px] text-white/40">@homebitesbd</span>
+              <span className="ml-1 text-[10.5px] text-emerald-200/50">@homebitesbd</span>
             </div>
 
-            <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-3">
+            <div className="mt-5 rounded-2xl border border-emerald-400/20 bg-emerald-900/25 p-3">
               <p className="text-[11.5px] font-bold text-white">{tr(lang, 'newsletterTitle')}</p>
-              <p className="mt-0.5 text-[10px] text-white/45">{tr(lang, 'newsletterHint')}</p>
+              <p className="mt-0.5 text-[10px] text-emerald-100/60">{tr(lang, 'newsletterHint')}</p>
               {subscribed ? (
-                <p className="mt-2 rounded-lg bg-lime-400/15 px-2.5 py-2 text-[11px] font-semibold text-lime-300">
+                <p className="mt-2 rounded-lg bg-emerald-500/20 px-2.5 py-2 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-400/30">
                   ✓ {tr(lang, 'subscribed')}
                 </p>
               ) : (
@@ -88,11 +92,11 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder={tr(lang, 'emailPlaceholder')}
                     aria-label={tr(lang, 'emailPlaceholder')}
-                    className="h-9 min-w-0 flex-1 rounded-full border border-white/15 bg-brand-950/60 px-3 text-[11px] text-white placeholder:text-white/35 focus:border-lime-300/60 focus:outline-none"
+                    className="h-9 min-w-0 flex-1 rounded-full border border-emerald-400/25 bg-black/30 px-3 text-[11px] text-white placeholder:text-emerald-100/40 focus:border-red-500 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-lime-400 px-3 text-[11px] font-extrabold text-brand-950 transition hover:bg-lime-300"
+                    className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-red-600 px-3.5 text-[11px] font-extrabold text-white transition hover:bg-red-500"
                   >
                     {tr(lang, 'subscribe')}
                     <ArrowRight className="h-3 w-3" />
@@ -104,7 +108,8 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
 
           {/* Shop */}
           <div>
-            <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-lime-300">
+            <h3 className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-red-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
               {tr(lang, 'quickLinks')}
             </h3>
             <ul className="mt-3 space-y-2">
@@ -116,7 +121,7 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
                     <button
                       type="button"
                       onClick={() => onCategory(id)}
-                      className="text-[11.5px] text-white/60 transition hover:text-white"
+                      className="text-[11.5px] text-emerald-50/75 transition hover:translate-x-0.5 hover:text-white"
                     >
                       {pick(lang, category)}
                     </button>
@@ -127,7 +132,7 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
                 <button
                   type="button"
                   onClick={() => onHighlight('great-deals')}
-                  className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-lime-300 transition hover:text-lime-200"
+                  className="inline-flex items-center gap-1 rounded-full bg-red-600/20 px-2.5 py-1 text-[11.5px] font-bold text-red-300 ring-1 ring-red-500/40 transition hover:bg-red-600 hover:text-white"
                 >
                   {tr(lang, 'shopDeals')}
                   <ArrowRight className="h-3 w-3" />
@@ -138,10 +143,11 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
 
           {/* Customer service */}
           <div>
-            <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-lime-300">
+            <h3 className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-red-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
               {tr(lang, 'customerService')}
             </h3>
-            <ul className="mt-3 space-y-2 text-[11.5px] text-white/60">
+            <ul className="mt-3 space-y-2 text-[11.5px] text-emerald-50/75">
               {[
                 ['faq', null],
                 ['returns', null],
@@ -160,7 +166,7 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
                 </li>
               ))}
               <li>
-                <a href={`tel:${HELPLINE.phone}`} className="transition hover:text-white">
+                <a href={`tel:${HELPLINE.phone}`} className="transition hover:text-red-300">
                   {tr(lang, 'helpHours')}
                 </a>
               </li>
@@ -169,39 +175,40 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
 
           {/* Contact */}
           <div>
-            <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-lime-300">
+            <h3 className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-red-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
               {tr(lang, 'contactUs')}
             </h3>
-            <div className="mt-3 space-y-2.5 text-[11.5px] text-white/60">
+            <div className="mt-3 space-y-2.5 text-[11.5px] text-emerald-50/75">
               <p className="flex items-start gap-2">
-                <PinIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lime-300" />
+                <PinIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400" />
                 <span>
                   {tr(lang, 'outletAddress')}
                   <br />
-                  <span className="text-white/35">{tr(lang, 'helpHours')}</span>
+                  <span className="text-emerald-200/50">{tr(lang, 'helpHours')}</span>
                 </span>
               </p>
               <a
                 href={`tel:${HELPLINE.phone}`}
-                className="flex items-center gap-2 font-semibold text-white/85 transition hover:text-white"
+                className="flex items-center gap-2 font-semibold text-white transition hover:text-red-300"
               >
-                <PhoneIcon className="h-3.5 w-3.5 text-lime-300" />
+                <PhoneIcon className="h-3.5 w-3.5 text-red-400" />
                 {HELPLINE.phone}
               </a>
               <a
                 href="mailto:hello@homebitesbd.com"
-                className="block transition hover:text-white"
+                className="block transition hover:text-red-300"
               >
                 hello@homebitesbd.com
               </a>
             </div>
 
-            <p className="mt-3 text-[10.5px] font-semibold uppercase tracking-wider text-white/40">
+            <p className="mt-3 text-[10.5px] font-semibold uppercase tracking-wider text-emerald-200/55">
               {tr(lang, 'outlets')}
             </p>
             <ul className="mt-1.5 space-y-1">
               {OUTLETS.map((outlet) => (
-                <li key={outlet.id} className="text-[11px] text-white/55">
+                <li key={outlet.id} className="text-[11px] text-emerald-100/65">
                   {pick(lang, outlet.name)} — {pick(lang, outlet.address)}
                 </li>
               ))}
@@ -211,10 +218,10 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
       </div>
 
       {/* Payment + legal */}
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-emerald-400/15 bg-black/25">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[10px] font-semibold uppercase tracking-wider text-white/40">
+            <span className="mr-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-200/55">
               {tr(lang, 'paymentBadges')}
             </span>
             {['bkash', 'nagad', 'rocket', 'cod'].map((brand) => (
@@ -222,11 +229,11 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
             ))}
           </div>
 
-          <div className="flex flex-col gap-1 text-[10.5px] text-white/40 sm:items-end">
+          <div className="flex flex-col gap-1 text-[10.5px] text-emerald-200/55 sm:items-end">
             <p>
               © {new Date().getFullYear()} Home Bites · homebitesbd.com · {tr(lang, 'rights')}
             </p>
-            <p className="text-white/30">{tr(lang, 'madeIn')}</p>
+            <p className="text-red-300/75">{tr(lang, 'madeIn')}</p>
           </div>
         </div>
       </div>

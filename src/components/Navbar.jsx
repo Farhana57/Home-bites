@@ -66,6 +66,9 @@ export default function Navbar({
     if (typeof onOpenPage === 'function') onOpenPage(null);
     onCategory?.(catId);
     close();
+    setTimeout(() => {
+      document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   };
 
   const handleExtraNav = (link) => {
@@ -148,7 +151,10 @@ export default function Navbar({
             <div className="flex items-center gap-2.5 py-2.5 sm:gap-3">
               <button
                 type="button"
-                onClick={onOpenSidebar}
+                onClick={() => {
+                  close();
+                  onOpenSidebar?.();
+                }}
                 aria-label={tr(lang, 'allDepartments')}
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur transition hover:border-white/50 hover:bg-white/20"
               >
@@ -157,7 +163,10 @@ export default function Navbar({
 
               <button
                 type="button"
-                onClick={onHome}
+                onClick={() => {
+                  close();
+                  onHome?.();
+                }}
                 className="shrink-0 rounded-xl bg-white/95 px-2.5 py-1 shadow-sm transition hover:bg-white"
                 aria-label="Home Bites home"
               >
@@ -208,7 +217,7 @@ export default function Navbar({
 
                   {menu === 'area' && (
                     <>
-                      <div className="fixed inset-0 z-40" onClick={close} />
+                      <div className="fixed inset-0 z-30" onClick={close} />
                       <div className="absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
                         <div className="bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white">
                           {tr(lang, 'deliverTo')} · Sylhet
@@ -271,7 +280,7 @@ export default function Navbar({
 
                   {menu === 'slot' && (
                     <>
-                      <div className="fixed inset-0 z-40" onClick={close} />
+                      <div className="fixed inset-0 z-30" onClick={close} />
                       <div className="absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
                         <div className="bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white">
                           {mode === 'pickup' ? tr(lang, 'pickup') : tr(lang, 'delivery')} ·{' '}
@@ -427,7 +436,7 @@ export default function Navbar({
 
                   {menu === 'area' && (
                     <>
-                      <div className="fixed inset-0 z-40" onClick={close} />
+                      <div className="fixed inset-0 z-30" onClick={close} />
                       <div className="absolute left-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
                         <div className="bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
                           {tr(lang, 'deliverTo')}
@@ -469,7 +478,7 @@ export default function Navbar({
 
                   {menu === 'slot' && (
                     <>
-                      <div className="fixed inset-0 z-40" onClick={close} />
+                      <div className="fixed inset-0 z-30" onClick={close} />
                       <div className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
                         <div className="bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
                           {tr(lang, 'timeSlot')}
@@ -500,71 +509,22 @@ export default function Navbar({
         </div>
 
         {/* Bottom nav strip with Red-Green-Red mix + All Departments Dropdown */}
-        <div className="border-b border-red-200/60 bg-gradient-to-r from-red-50 via-green-50 to-red-50">
+        <div className="relative border-b border-red-200/60 bg-gradient-to-r from-red-50 via-green-50 to-red-50">
           <div className="mx-auto flex max-w-[1440px] items-center gap-6 overflow-x-auto px-3 py-2.5 no-scrollbar sm:px-5 lg:gap-7">
-            {/* All Departments with Dropdown */}
-            <div className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() => setMenu(menu === 'departments' ? null : 'departments')}
-                className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3.5 py-1.5 text-[13.5px] font-bold tracking-wide text-white shadow-sm transition hover:brightness-110"
-              >
-                <MenuIcon className="h-4 w-4 text-amber-200" />
-                <span>{tr(lang, 'allDepartments')}</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 text-white/90 transition-transform duration-200 ${
-                    menu === 'departments' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {menu === 'departments' && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={close} />
-                  <div className="absolute left-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop">
-                    <div className="flex items-center justify-between bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3.5 py-2 text-white">
-                      <span className="text-[11px] font-bold uppercase tracking-wider">
-                        {tr(lang, 'allDepartments')}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          close();
-                          onOpenSidebar?.();
-                        }}
-                        className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold hover:bg-white/30"
-                      >
-                        {pick(lang, { en: 'Full Menu', bn: 'সব দেখুন' })}
-                      </button>
-                    </div>
-                    <div className="max-h-80 overflow-y-auto p-1.5">
-                      {(CATEGORIES || []).map((cat) => {
-                        const active = !activePage && activeCategory === cat.id;
-                        return (
-                          <button
-                            key={cat.id}
-                            type="button"
-                            onClick={() => chooseDept(cat.id)}
-                            className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] transition ${
-                              active
-                                ? 'bg-gradient-to-r from-red-50 via-green-50 to-red-50 font-bold text-green-800 ring-1 ring-green-200'
-                                : 'font-medium text-ink/80 hover:bg-red-50/70 hover:text-red-700'
-                            }`}
-                          >
-                            <span>{pick(lang, cat.name || cat)}</span>
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                active ? 'bg-red-600' : 'bg-green-500/40'
-                              }`}
-                            />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
+            {/* All Departments Button */}
+            <button
+              type="button"
+              onClick={() => setMenu(menu === 'departments' ? null : 'departments')}
+              className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3.5 py-1.5 text-[13.5px] font-bold tracking-wide text-white shadow-sm transition hover:brightness-110"
+            >
+              <MenuIcon className="h-4 w-4 text-amber-200" />
+              <span>{tr(lang, 'allDepartments')}</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 text-white/90 transition-transform duration-200 ${
+                  menu === 'departments' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
 
             <nav
               aria-label="Primary navigation"
@@ -593,6 +553,54 @@ export default function Navbar({
               })}
             </nav>
           </div>
+
+          {/* Dropdown placed outside overflow-x-auto so nothing gets clipped */}
+          {menu === 'departments' && (
+            <>
+              <div className="fixed inset-0 z-30" onClick={close} />
+              <div className="absolute left-3 top-full z-50 mt-1.5 w-72 overflow-hidden rounded-2xl border border-red-200/70 bg-white text-ink shadow-pop sm:left-5">
+                <div className="flex items-center justify-between bg-gradient-to-r from-red-700 via-green-700 to-red-700 px-3.5 py-2 text-white">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
+                    {tr(lang, 'allDepartments')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      close();
+                      onOpenSidebar?.();
+                    }}
+                    className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold hover:bg-white/30"
+                  >
+                    {pick(lang, { en: 'Full Menu', bn: 'সব দেখুন' })}
+                  </button>
+                </div>
+                <div className="max-h-80 overflow-y-auto p-1.5">
+                  {(CATEGORIES || []).map((cat) => {
+                    const active = !activePage && activeCategory === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => chooseDept(cat.id)}
+                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] transition ${
+                          active
+                            ? 'bg-gradient-to-r from-red-50 via-green-50 to-red-50 font-bold text-green-800 ring-1 ring-green-200'
+                            : 'font-medium text-ink/80 hover:bg-red-50/70 hover:text-red-700'
+                        }`}
+                      >
+                        <span>{pick(lang, cat.name || cat)}</span>
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            active ? 'bg-red-600' : 'bg-green-500/40'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </header>
     </>

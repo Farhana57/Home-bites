@@ -230,13 +230,14 @@ export default function App() {
     });
   }, [allProducts, activeCategory, activeSearch]);
 
-  const dealProducts = useMemo(
-    () =>
-      allProducts
-        .filter((item) => item.deal || item.badge || item.discount || item.tag)
-        .slice(0, 10),
-    [allProducts]
+  const dealProducts = useMemo(() => {
+  const matched = allProducts.filter(
+    (item) => item.deal || item.badge || item.discount || item.tag
   );
+  if (matched.length >= 6) return matched.slice(0, 10);
+  const extras = allProducts.filter((item) => !matched.includes(item));
+  return [...matched, ...extras].slice(0, 8);
+}, [allProducts]);
 
   const popularProducts = useMemo(() => allProducts.slice(0, 10), [allProducts]);
 

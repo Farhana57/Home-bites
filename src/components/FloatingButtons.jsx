@@ -28,17 +28,18 @@ export default function FloatingButtons({
   const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="fixed bottom-5 right-4 z-40 flex flex-col items-center gap-2.5 sm:bottom-6 sm:right-6">
-      {/* Scroll to Top Button (৩০০px নিচে স্ক্রল করলে দেখা যাবে) */}
+    <div className="fixed bottom-5 right-4 z-40 flex flex-col items-center gap-3 sm:bottom-6 sm:right-6">
+      {/* Scroll to Top Button — Red & Green Premium Design */}
       {showScrollTop && (
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll to top"
           title="Scroll to top"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-900/15 bg-white text-brand-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-brand-50 active:scale-95"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-red-500/80 bg-gradient-to-br from-emerald-800 via-green-900 to-emerald-950 text-white shadow-lg shadow-emerald-950/35 ring-2 ring-emerald-400/20 transition-all duration-300 hover:-translate-y-1 hover:border-red-400 hover:from-red-600 hover:via-red-600 hover:to-red-700 hover:shadow-xl hover:shadow-red-600/30 active:scale-95"
         >
-          <ArrowUp className="h-5 w-5" />
+          <span className="absolute inset-0.5 rounded-full border border-white/15 pointer-events-none" />
+          <ArrowUp className="h-5 w-5 text-red-300 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-white" />
         </button>
       )}
 
@@ -49,7 +50,7 @@ export default function FloatingButtons({
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        className="flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#20bd5a] active:scale-95"
+        className="flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-emerald-950/25 ring-2 ring-white/80 transition-all duration-300 hover:-translate-y-1 hover:bg-[#20bd5a] active:scale-95"
       >
         <MessageCircle className="h-6 w-6 fill-current" />
       </a>
