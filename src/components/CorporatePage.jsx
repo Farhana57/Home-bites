@@ -5,11 +5,11 @@ import { pick } from '../data/i18n';
 const HERO_POINTS = [
   {
     en: 'Custom Packaging — Tailored solutions to meet your business needs.',
-    bn: 'কাস্টম প্যাকেজিং — আপনার প্রতিষ্ঠানের প্রয়োজন অনুযায়ী বিশেষ প্যাকেজিং সুবিধা।',
+    bn: 'কাস্টম প্যাকেজিং — আপনার প্রতিষ্ঠানের প্রয়োজন অনুযায়ী বিশেষ প্যাকেজিং সুবিধা।',
   },
   {
     en: 'Uncompromised Quality — Strict quality control for purity and freshness.',
-    bn: 'আপসহীন মান — বিশুদ্ধতা ও সতেজতার জন্য কড়া মান নিয়ন্ত্রণ।',
+    bn: 'আপসহীন মান — বিশুদ্ধতা ও সতেজতার জন্য কড়া মান নিয়ন্ত্রণ।',
   },
   {
     en: 'In-House Delivery — Seamless logistics ensuring reliability.',
@@ -17,11 +17,11 @@ const HERO_POINTS = [
   },
   {
     en: 'On-Time Delivery — Commitment to punctuality for every order.',
-    bn: 'সময়মতো ডেলিভারি — প্রতিটি অর্ডারে নির্ধারিত সময়ে পৌঁছানোর অঙ্গীকার।',
+    bn: 'সময়মতো ডেলিভারি — প্রতিটি অর্ডারে নির্ধারিত সময়ে পৌঁছানোর অঙ্গীকার।',
   },
   {
     en: 'Scalable Supply — Supporting businesses of all sizes.',
-    bn: 'স্কেলেবল সাপ্লাই — ছোট-বড় সব ধরনের প্রতিষ্ঠানের চাহিদা পূরণে সক্ষম।',
+    bn: 'স্কেলেবল সাপ্লাই — ছোট-বড় সব ধরনের প্রতিষ্ঠানের চাহিদা পূরণে সক্ষম।',
   },
 ];
 
@@ -31,7 +31,7 @@ const GIFT_CARDS = [
     title: { en: 'Gift for Stakeholders', bn: 'স্টেকহোল্ডারদের জন্য গিফট' },
     desc: {
       en: 'Thoughtful festive and appreciation hampers crafted for board members and partners.',
-      bn: 'পার্টনার ও শুভানুধ্যায়ীদের জন্য বিশেষ উৎসব ও সম্মাননা গিফট হ্যাম্পার।',
+      bn: 'পার্টনার ও শুভানুধ্যায়ীদের জন্য বিশেষ উৎসব ও সম্মাননা গিফট হ্যাম্পার।',
     },
     badge: { en: 'Executive Pack', bn: 'এক্সিকিউটিভ প্যাক' },
   },
@@ -40,18 +40,18 @@ const GIFT_CARDS = [
     title: { en: 'Gift for Dealers', bn: 'ডিলারদের জন্য গিফট' },
     desc: {
       en: 'Rewarding bulk and seasonal gift boxes to strengthen dealer relationships.',
-      bn: 'ডিলার ও পরিবেশকদের সাথে সম্পর্ক আরও দৃঢ় করতে বিশেষ গিফট বক্স।',
+      bn: 'ডিলার ও পরিবেশকদের সাথে সম্পর্ক আরও দৃঢ় করতে বিশেষ গিফট বক্স।',
     },
-    badge: { en: 'Partner Reward', bn: 'পার্টনার রিওয়ার্ড' },
+    badge: { en: 'Partner Reward', bn: 'পার্টনার রিওয়ার্ড' },
   },
   {
     id: 'clients',
-    title: { en: 'Gift for Clients', bn: 'ক্লায়েন্টদের জন্য গিফট' },
+    title: { en: 'Gift for Clients', bn: 'ক্লায়েন্টদের জন্য গিফট' },
     desc: {
       en: 'Branded gift boxes with pure foods and custom notes to delight valued clients.',
-      bn: 'প্রিয় ক্লায়েন্টদের খুশি করতে মানসম্মত খাদ্যপণ্য ও কাস্টম মেসেজসহ গিফট বক্স।',
+      bn: 'প্রিয় ক্লায়েন্টদের খুশি করতে মানসম্মত খাদ্যপণ্য ও কাস্টম মেসেজসহ গিফট বক্স।',
     },
-    badge: { en: 'Client Delight', bn: 'ক্লায়েন্ট গিফট' },
+    badge: { en: 'Client Delight', bn: 'ক্লায়েন্ট গিফট' },
   },
 ];
 
@@ -60,35 +60,35 @@ const CORPORATE_FEATURES = [
     title: { en: 'Customized Corporate Rate', bn: 'কাস্টমাইজড কর্পোরেট রেট' },
     desc: {
       en: 'Take advantage of competitive prices when purchasing in bulk for your organization.',
-      bn: 'প্রতিষ্ঠানের জন্য বাল্ক বা নিয়মিত অর্ডারে বিশেষ ও সাশ্রয়ী কর্পোরেট মূল্য সুবিধা।',
+      bn: 'প্রতিষ্ঠানের জন্য বাল্ক বা নিয়মিত অর্ডারে বিশেষ ও সাশ্রয়ী কর্পোরেট মূল্য সুবিধা।',
     },
   },
   {
     title: { en: 'Safe and Fresh Products', bn: 'নিরাপদ ও তাজা পণ্য' },
     desc: {
       en: 'Carefully sourced fresh groceries and staples checked for hygiene and purity.',
-      bn: 'স্বাস্থ্যসম্মত ও বিশুদ্ধতা যাচাইকৃত তাজা গ্রোসারি ও নিত্যপ্রয়োজনীয় পণ্য।',
+      bn: 'স্বাস্থ্যসম্মত ও বিশুদ্ধতা যাচাইকৃত তাজা গ্রোসারি ও নিত্যপ্রয়োজনীয় পণ্য।',
     },
   },
   {
     title: { en: 'Customized Packaging', bn: 'কাস্টমাইজড প্যাকেজিং' },
     desc: {
       en: 'Tailored gift boxes and packaging styles designed around your occasion and budget.',
-      bn: 'আপনার অনুষ্ঠান ও বাজেট অনুযায়ী কাস্টমাইজড গিফট বক্স ও প্যাকেজিং ডিজাইন।',
+      bn: 'আপনার অনুষ্ঠান ও বাজেট অনুযায়ী কাস্টমাইজড গিফট বক্স ও প্যাকেজিং ডিজাইন।',
     },
   },
   {
-    title: { en: 'Timely In-House Delivery', bn: 'সময়মতো নিজস্ব ডেলিভারি' },
+    title: { en: 'Timely In-House Delivery', bn: 'সময়মতো নিজস্ব ডেলিভারি' },
     desc: {
       en: 'Scheduled deliveries to your office or designated venue at your preferred time.',
-      bn: 'আপনার নির্ধারিত সময়ে অফিস বা নির্দিষ্ট লোকেশনে ডেলিভারি নিশ্চিত করা হয়।',
+      bn: 'আপনার নির্ধারিত সময়ে অফিস বা নির্দিষ্ট লোকেশনে ডেলিভারি নিশ্চিত করা হয়।',
     },
   },
   {
     title: { en: 'Halal & Pure Sourcing', bn: 'হালাল ও বিশুদ্ধ সোর্সিং' },
     desc: {
       en: 'Dependable everyday essentials prepared with care for offices and families.',
-      bn: 'অফিস ও পরিবারের জন্য বিশ্বস্ত ও মানসম্মত খাদ্যপণ্যের নিশ্চয়তা।',
+      bn: 'অফিস ও পরিবারের জন্য বিশ্বস্ত ও মানসম্মত খাদ্যপণ্যের নিশ্চয়তা।',
     },
   },
   {
@@ -105,7 +105,7 @@ const CORPORATE_CLIENTS = [
   { en: 'Surma Valley Group', bn: 'সুরমা ভ্যালি গ্রুপ' },
   { en: 'Barak Agro & Foods', bn: 'বরাক এগ্রো অ্যান্ড ফুডস' },
   { en: 'Zindabazar Mart Ltd.', bn: 'জিন্দাবাজার মার্ট লি.' },
-  { en: 'Shahjalal Healthcare', bn: 'শাহজালাল হেলথকেয়ার' },
+  { en: 'Shahjalal Healthcare', bn: 'শাহজালাল হেলথকেয়ার' },
   { en: 'Tea Garden Holdings', bn: 'টি গার্ডেন হোল্ডিংস' },
   { en: 'North East Logistics', bn: 'নর্থ ইস্ট লজিস্টিকস' },
   { en: 'Green Valley Edu', bn: 'গ্রিন ভ্যালি এডু' },
@@ -116,14 +116,14 @@ const HANDOVERS = [
     title: { en: 'Festive Corporate Gift Box Handover', bn: 'উৎসবের কর্পোরেট গিফট বক্স হ্যান্ডওভার' },
     detail: {
       en: 'Assorted dry fruits, honey, tea, and custom greeting cards delivered on schedule.',
-      bn: 'বাদাম, মধু, চা ও কাস্টম কার্ডসহ সাজানো গিফট প্যাক নির্ধারিত সময়ে হস্তান্তর।',
+      bn: 'বাদাম, মধু, চা ও কাস্টম কার্ডসহ সাজানো গিফট প্যাক নির্ধারিত সময়ে হস্তান্তর।',
     },
   },
   {
     title: { en: 'Monthly Office Pantry Supply', bn: 'মাসিক অফিস প্যান্ট্রি সাপ্লাই' },
     detail: {
       en: 'Regular replenishment of tea, snacks, water, and kitchen staples for corporate teams.',
-      bn: 'অফিস টিমের জন্য চা, স্ন্যাক্স ও নিত্যপ্রয়োজনীয় পণ্যের নিয়মিত সরবরাহ।',
+      bn: 'অফিস টিমের জন্য চা, স্ন্যাক্স ও নিত্যপ্রয়োজনীয় পণ্যের নিয়মিত সরবরাহ।',
     },
   },
 ];
@@ -180,14 +180,21 @@ export default function CorporatePage({ lang, onBackHome }) {
         </button>
       </div>
 
-      {/* Hero Banner + Right Side Inquiry Form */}
-      <div className="grid gap-6 rounded-3xl bg-gradient-to-r from-red-800 via-green-800 to-red-800 p-5 text-white shadow-md lg:grid-cols-12 sm:p-8">
+      {/* Hero Banner with Image + Left Gradient Overlay + Right Side Inquiry Form */}
+      <div
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(11, 59, 36, 0.94) 0%, rgba(11, 59, 36, 0.72) 52%, rgba(11, 59, 36, 0.25) 100%), url('/images/banners/banner-corporate.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center right',
+        }}
+        className="grid gap-6 rounded-3xl p-5 text-white shadow-md lg:grid-cols-12 sm:p-8"
+      >
         <div className="flex flex-col justify-between lg:col-span-7">
           <div>
             <h1 className="text-2xl font-extrabold leading-tight sm:text-4xl">
               {pick(lang, {
                 en: 'Premium Food Solutions for Businesses',
-                bn: 'ব্যবসায়িক প্রতিষ্ঠানের জন্য প্রিমিয়াম ফুড সল্যুশন',
+                bn: 'ব্যবসায়িক প্রতিষ্ঠানের জন্য প্রিমিয়াম ফুড সল্যুশন',
               })}
             </h1>
             <p className="mt-2 text-sm font-semibold text-amber-200 sm:text-base">
@@ -218,7 +225,7 @@ export default function CorporatePage({ lang, onBackHome }) {
             </a>
             <a
               href={`tel:${HELPLINE.phone}`}
-              className="rounded-full border border-white/30 bg-white/10 px-5 py-2 text-xs font-bold text-white transition hover:bg-white/20 sm:text-sm"
+              className="rounded-full border border-white/30 bg-black/20 px-5 py-2 text-xs font-bold text-white transition hover:bg-black/35 sm:text-sm"
             >
               {pick(lang, { en: 'Call', bn: 'কল করুন' })}: {HELPLINE.phone}
             </a>
@@ -239,7 +246,7 @@ export default function CorporatePage({ lang, onBackHome }) {
           <p className="mt-0.5 text-xs text-ink/60">
             {pick(lang, {
               en: 'Share your requirement and our team will reach out.',
-              bn: 'আপনার প্রয়োজন জানিয়ে ফর্মটি পূরণ করুন।',
+              bn: 'আপনার প্রয়োজন জানিয়ে ফর্মটি পূরণ করুন।',
             })}
           </p>
 
@@ -248,13 +255,13 @@ export default function CorporatePage({ lang, onBackHome }) {
               <p className="text-sm font-extrabold text-green-800">
                 {pick(lang, {
                   en: 'Thank you! Your corporate request has been received.',
-                  bn: 'ধন্যবাদ! আপনার কর্পোরেট রিকোয়েস্টটি গ্রহণ করা হয়েছে।',
+                  bn: 'ধন্যবাদ! আপনার কর্পোরেট রিকোয়েস্টটি গ্রহণ করা হয়েছে।',
                 })}
               </p>
               <p className="mt-1 text-xs text-ink/70">
                 {pick(lang, {
                   en: `Topic: ${form.giftType}. We will contact ${form.phone}.`,
-                  bn: `বিষয়: ${form.giftType}। ${form.phone} নম্বরে যোগাযোগ করা হবে।`,
+                  bn: `বিষয়: ${form.giftType}। ${form.phone} নম্বরে যোগাযোগ করা হবে।`,
                 })}
               </p>
               <button
@@ -370,7 +377,7 @@ export default function CorporatePage({ lang, onBackHome }) {
           <h2 className="text-xl font-extrabold text-ink sm:text-2xl">
             {pick(lang, {
               en: 'Why Choose Home Bites Corporate?',
-              bn: 'কর্পোরেট সেবায় কেন হোম বাইটস বেছে নেবেন?',
+              bn: 'কর্পোরেট সেবায় কেন হোম বাইটস বেছে নেবেন?',
             })}
           </h2>
         </div>
@@ -398,7 +405,7 @@ export default function CorporatePage({ lang, onBackHome }) {
       {/* Our Corporate Clients */}
       <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-soft sm:p-6">
         <h2 className="text-center text-xl font-extrabold text-ink sm:text-2xl">
-          {pick(lang, { en: 'Our Corporate Clients', bn: 'আমাদের কর্পোরেট ক্লায়েন্টসমূহ' })}
+          {pick(lang, { en: 'Our Corporate Clients', bn: 'আমাদের কর্পোরেট ক্লায়েন্টসমূহ' })}
         </h2>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {CORPORATE_CLIENTS.map((client, idx) => (
@@ -449,7 +456,7 @@ export default function CorporatePage({ lang, onBackHome }) {
         <p className="mt-2 text-xs text-white/90 sm:text-sm">
           {pick(lang, {
             en: `Call us at ${HELPLINE.phone} or email us at corporate@homebitesbd.com`,
-            bn: `কল করুন ${HELPLINE.phone} নম্বরে অথবা ইমেইল করুন corporate@homebitesbd.com ঠিকানায়`,
+            bn: `কল করুন ${HELPLINE.phone} নম্বরে অথবা ইমেইল করুন corporate@homebitesbd.com ঠিকানায়`,
           })}
         </p>
         <a

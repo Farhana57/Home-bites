@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /**
- * Home Bites brand mark: a basket-roof house with a leaf, plus the wordmark.
+ * Home Foods brand mark: a basket-roof house with a leaf, plus the wordmark.
  * Pure SVG so it stays crisp at any size and works on light or dark surfaces.
  */
 export default function Logo({ className = 'h-11', light = false }) {
@@ -16,7 +16,7 @@ export default function Logo({ className = 'h-11', light = false }) {
       viewBox="0 0 224 52"
       className={`w-auto ${className}`}
       role="img"
-      aria-label="Home Bites — Sylhet grocery and essentials"
+      aria-label="Home Foods — Sylhet grocery and essentials"
     >
       <defs>
         <linearGradient id={mark} x1="0" y1="0" x2="1" y2="1">
@@ -84,7 +84,7 @@ export default function Logo({ className = 'h-11', light = false }) {
         fontWeight="800"
         letterSpacing="-0.6"
       >
-        Home Bites
+        Home Foods
       </text>
       <text
         x="59"

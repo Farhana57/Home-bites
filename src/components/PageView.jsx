@@ -3,6 +3,18 @@ import { bdt, CATEGORIES, PRODUCTS } from '../data/catalog';
 import { pick } from '../data/i18n';
 import ProductCard from './ProductCard';
 
+const PAGE_BANNERS = {
+  blog: '/images/banners/banner-blog.jpg',
+  outlets: '/images/banners/banner-outlets.jpg',
+  'impact-stories': '/images/banners/banner-impact.jpg',
+  'halal-investment': '/images/banners/banner-investment.jpg',
+  distributor: '/images/banners/banner-distributor.jpg',
+  franchisee: '/images/banners/banner-investment.jpg',
+  corporate: '/images/banners/banner-corporate.jpg',
+  offers: '/images/banners/banner-offers.jpg',
+  products: '/images/banners/banner-blog.jpg',
+};
+
 const COLLECTION_META = {
   'all-products': { en: 'All Products', bn: 'সব পণ্যসমূহ' },
   seasonal: { en: 'Seasonal Collection', bn: 'সিজনাল কালেকশন' },
@@ -14,7 +26,7 @@ const COLLECTION_META = {
   oil: { en: 'Oil', bn: 'তেল' },
   'tea-snacks-drinks': { en: 'Tea, Snacks & Drinks', bn: 'চা, স্ন্যাক্স ও ড্রিংকস' },
   'super-foods': { en: 'Super Foods', bn: 'সুপার ফুডস' },
-  'sweeteners-dairy': { en: 'Sweeteners & Dairy', bn: 'চিনি, গুড় ও ডেইরি' },
+  'sweeteners-dairy': { en: 'Sweeteners & Dairy', bn: 'চিনি, গুড় ও ডেইরি' },
   'dry-fish': { en: 'Dry Fish', bn: 'শুঁটকি মাছ' },
   'pickles-chutney': { en: 'Pickles & Chutney', bn: 'আচার ও চাটনি' },
   'nuts-dates': { en: 'Nuts & Dates', bn: 'বাদাম ও খেজুর' },
@@ -34,8 +46,8 @@ const OUTLETS = [
     phone: '01759945057',
   },
   {
-    name: { en: 'Amberkhana & Subidbazar Point', bn: 'আম্বরখানা ও সুবিদবাজার পয়েন্ট' },
-    address: { en: 'Amberkhana Point, Sylhet', bn: 'আম্বরখানা পয়েন্ট, সিলেট' },
+    name: { en: 'Amberkhana & Subidbazar Point', bn: 'আম্বরখানা ও সুবিদবাজার পয়েন্ট' },
+    address: { en: 'Amberkhana Point, Sylhet', bn: 'আম্বরখানা পয়েন্ট, সিলেট' },
     hours: { en: '10:00 AM – 10:00 PM', bn: 'সকাল ১০:০০ – রাত ১০:০০' },
     phone: '01759945057',
   },
@@ -46,7 +58,7 @@ const IMPACT_STORIES = [
     title: { en: 'Direct Farmer Sourcing', bn: 'সরাসরি কৃষক থেকে সংগ্রহ' },
     desc: {
       en: 'Fair farm-gate pricing and direct procurement from local growers without middlemen.',
-      bn: 'মধ্যস্বত্বভোগী ছাড়াই সরাসরি স্থানীয় কৃষক ও উৎপাদকদের কাছ থেকে ন্যায্য মূল্যে পণ্য সংগ্রহ।',
+      bn: 'মধ্যস্বত্বভোগী ছাড়াই সরাসরি স্থানীয় কৃষক ও উৎপাদকদের কাছ থেকে ন্যায্য মূল্যে পণ্য সংগ্রহ।',
     },
     stat: '100% Traceable',
   },
@@ -62,7 +74,7 @@ const IMPACT_STORIES = [
     title: { en: 'Women & Youth Empowerment', bn: 'নারী ও তরুণদের কর্মসংস্থান' },
     desc: {
       en: 'Supporting regional packaging, delivery, and local entrepreneurship across Sylhet.',
-      bn: 'সিলেটসহ বিভিন্ন এলাকায় প্যাকেজিং, ডেলিভারি ও স্থানীয় উদ্যোক্তা তৈরিতে কাজ।',
+      bn: 'সিলেটসহ বিভিন্ন এলাকায় প্যাকেজিং, ডেলিভারি ও স্থানীয় উদ্যোক্তা তৈরিতে কাজ।',
     },
     stat: 'Local Community',
   },
@@ -72,7 +84,7 @@ const BLOG_POSTS = [
   {
     title: {
       en: 'How to Spot Pure Mustard Oil & Raw Honey at Home',
-      bn: 'ঘরে বসেই খাঁটি সরিষার তেল ও কাঁচা মধু চেনার সহজ উপায়',
+      bn: 'ঘরে বসেই খাঁটি সরিষার তেল ও কাঁচা মধু চেনার সহজ উপায়',
     },
     date: 'Dec 2026',
     tag: { en: 'Food Guide', bn: 'ফুড গাইড' },
@@ -84,13 +96,13 @@ const BLOG_POSTS = [
   {
     title: {
       en: 'Smart Monthly Grocery & Combo Planning for Families',
-      bn: 'পরিবারের মাসিক বাজার ও কম্বো প্ল্যানিংয়ের স্মার্ট উপায়',
+      bn: 'পরিবারের মাসিক বাজার ও কম্বো প্ল্যানিংয়ের স্মার্ট উপায়',
     },
     date: 'Nov 2026',
-    tag: { en: 'Savings', bn: 'সাশ্রয়' },
+    tag: { en: 'Savings', bn: 'সাশ্রয়' },
     summary: {
       en: 'Combine staples, spices, and seasonal packs to save time and cut monthly grocery costs.',
-      bn: 'চাল, ডাল, মসলা ও সিজনাল প্যাক মিলিয়ে সময় ও মাসিক বাজার খরচ সাশ্রয় করুন।',
+      bn: 'চাল, ডাল, মসলা ও সিজনাল প্যাক মিলিয়ে সময় ও মাসিক বাজার খরচ সাশ্রয় করুন।',
     },
   },
   {
@@ -123,7 +135,7 @@ function InquiryForm({ typeLabel, lang }) {
         <p className="text-base font-extrabold text-green-800">
           {pick(lang, {
             en: `Thank you! Your ${typeLabel} inquiry has been received.`,
-            bn: `ধন্যবাদ! আপনার ${typeLabel} আবেদনটি সফলভাবে জমা হয়েছে।`,
+            bn: `ধন্যবাদ! আপনার ${typeLabel} আবেদনটি সফলভাবে জমা হয়েছে।`,
           })}
         </p>
         <p className="mt-1 text-xs text-ink/70">
@@ -159,7 +171,7 @@ function InquiryForm({ typeLabel, lang }) {
         required
         value={form.phone}
         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-        placeholder={pick(lang, { en: 'Phone / WhatsApp Number', bn: 'ফোন / হোয়াটসঅ্যাপ নম্বর' })}
+        placeholder={pick(lang, { en: 'Phone / WhatsApp Number', bn: 'ফোন / হোয়াটসঅ্যাপ নম্বর' })}
         className="rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-green-600"
       />
       <input
@@ -171,7 +183,7 @@ function InquiryForm({ typeLabel, lang }) {
       <input
         value={form.note}
         onChange={(e) => setForm({ ...form, note: e.target.value })}
-        placeholder={pick(lang, { en: 'Requirement / Investment Note', bn: 'প্রয়োজন বা ইনভেস্টমেন্ট নোট' })}
+        placeholder={pick(lang, { en: 'Requirement / Investment Note', bn: 'প্রয়োজন বা ইনভেস্টমেন্ট নোট' })}
         className="rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-green-600"
       />
       <div className="sm:col-span-2">
@@ -213,6 +225,8 @@ export default function PageView({
     };
     return map[page] || { en: page, bn: page };
   }, [page]);
+
+  const bannerSrc = PAGE_BANNERS[page] || '/images/banners/banner-blog.jpg';
 
   const filteredProducts = useMemo(() => {
     let list = PRODUCTS || [];
@@ -267,19 +281,26 @@ export default function PageView({
 
   return (
     <section className="mx-auto max-w-[1440px] px-3 py-6 sm:px-5">
-      {/* Page Hero Banner */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-red-700 via-green-700 to-red-700 p-5 text-white shadow-sm">
-        <div>
+      {/* Page Hero Banner with Image + Left Gradient Overlay */}
+      <div
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(11, 59, 36, 0.9) 0%, rgba(11, 59, 36, 0.62) 48%, rgba(11, 59, 36, 0.1) 100%), url('${bannerSrc}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center right',
+        }}
+        className="mb-6 flex min-h-[190px] flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-sm sm:min-h-[240px] sm:p-8 lg:min-h-[270px]"
+      >
+        <div className="max-w-xl">
           <span className="inline-block rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-200">
             Home Bites BD
           </span>
-          <h1 className="mt-1.5 text-2xl font-extrabold sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold sm:text-4xl">
             {pick(lang, heading)}
           </h1>
-          <p className="mt-1 text-xs text-white/85 sm:text-sm">
+          <p className="mt-2 text-xs text-white/90 sm:text-base">
             {pick(lang, {
               en: 'Fresh groceries, traditional essentials, and trusted service across Sylhet.',
-              bn: 'সিলেটজুড়ে তাজা গ্রোসারি, ঐতিহ্যবাহী পণ্য ও নির্ভরযোগ্য সেবা।',
+              bn: 'সিলেটজুড়ে তাজা গ্রোসারি, ঐতিহ্যবাহী পণ্য ও নির্ভরযোগ্য সেবা।',
             })}
           </p>
         </div>
@@ -287,7 +308,7 @@ export default function PageView({
         <button
           type="button"
           onClick={onBackHome}
-          className="rounded-full bg-white px-4 py-2 text-xs font-extrabold text-green-900 shadow-sm transition hover:bg-amber-50"
+          className="rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-green-900 shadow-sm transition hover:bg-amber-50 sm:text-sm"
         >
           {pick(lang, { en: '← Back to Home', bn: '← হোমে ফিরুন' })}
         </button>
@@ -423,9 +444,90 @@ export default function PageView({
         </div>
       )}
 
-      {/* Corporate, Distributor, Franchisee & Halal Investment */}
-      {(page === 'corporate' ||
-        page === 'distributor' ||
+      {/* Corporate Dedicated Banner + Form Section */}
+      {page === 'corporate' && (
+        <div className="space-y-6">
+          <div
+            style={{
+              backgroundImage: `linear-gradient(90deg, rgba(11, 59, 36, 0.92) 0%, rgba(11, 59, 36, 0.68) 48%, rgba(11, 59, 36, 0.12) 100%), url('/images/banners/banner-corporate.jpg')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center right',
+            }}
+            className="flex min-h-[180px] flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-sm sm:min-h-[220px] sm:p-8"
+          >
+            <div className="max-w-2xl">
+              <span className="inline-block rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-200">
+                {pick(lang, { en: 'Corporate Solutions', bn: 'কর্পোরেট সলিউশনস' })}
+              </span>
+              <h2 className="mt-2 text-xl font-extrabold sm:text-3xl">
+                {pick(lang, {
+                  en: 'Premium Food Solutions for Businesses',
+                  bn: 'ব্যবসায়িক প্রতিষ্ঠানের জন্য প্রিমিয়াম ফুড সলিউশন',
+                })}
+              </h2>
+              <p className="mt-1.5 text-xs text-white/90 sm:text-sm">
+                {pick(lang, {
+                  en: 'Custom gift hampers, office pantry supplies, and timely bulk delivery across Sylhet.',
+                  bn: 'কাস্টম গিফট হ্যাম্পার, অফিস প্যান্ট্রি সাপ্লাই এবং সময়মতো বাল্ক ডেলিভারি।',
+                })}
+              </p>
+            </div>
+            <a
+              href="tel:01759945057"
+              className="rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-green-950 shadow-sm transition hover:bg-amber-50 sm:text-sm"
+            >
+              {pick(lang, { en: 'Call: 01759945057', bn: 'কল করুন: 01759945057' })}
+            </a>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            <div className="space-y-4 rounded-2xl border border-black/10 bg-white p-5 shadow-soft">
+              <h2 className="text-lg font-extrabold text-green-800">
+                {pick(lang, { en: 'Corporate Benefits', bn: 'কর্পোরেট সুবিধাসমূহ' })}
+              </h2>
+              <ul className="space-y-2.5 text-sm text-ink/80">
+                <li>
+                  •{' '}
+                  {pick(lang, {
+                    en: 'Tailored corporate gift boxes for clients, dealers, and teams.',
+                    bn: 'ক্লায়েন্ট, ডিলার ও টিমের জন্য কাস্টমাইজড কর্পোরেট গিফট বক্স।',
+                  })}
+                </li>
+                <li>
+                  •{' '}
+                  {pick(lang, {
+                    en: 'Regular office pantry restocking with pure and halal essentials.',
+                    bn: 'বিশুদ্ধ ও হালাল নিত্যপণ্যের নিয়মিত অফিস প্যান্ট্রি সাপ্লাই।',
+                  })}
+                </li>
+                <li>
+                  •{' '}
+                  {pick(lang, {
+                    en: 'Dedicated corporate support and on-schedule delivery.',
+                    bn: 'নির্ধারিত সময়ে ডেলিভারি ও ডেডিকেটেড কর্পোরেট সাপোর্ট।',
+                  })}
+                </li>
+              </ul>
+              <div className="rounded-xl bg-gradient-to-r from-red-50 via-green-50 to-red-50 p-3 text-xs font-bold text-ink">
+                {pick(lang, { en: 'Corporate Desk', bn: 'কর্পোরেট হেল্পলাইন' })}: 01759945057
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-soft lg:col-span-2">
+              <h2 className="mb-4 text-lg font-extrabold text-ink">
+                {pick(lang, {
+                  en: 'Corporate & Gift Inquiry',
+                  bn: 'কর্পোরেট ও গিফট অনুসন্ধান',
+                })}
+              </h2>
+              <InquiryForm typeLabel={pick(lang, heading)} lang={lang} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Distributor, Franchisee & Halal Investment */}
+      {(page === 'distributor' ||
         page === 'franchisee' ||
         page === 'halal-investment') && (
         <div className="grid gap-6 lg:grid-cols-3">
@@ -438,7 +540,7 @@ export default function PageView({
                 •{' '}
                 {pick(lang, {
                   en: 'Consistent supply of daily essentials, spices, and specialty items.',
-                  bn: 'দৈনন্দিন নিত্যপণ্য, মসলা ও বিশেষ পণ্যের নিয়মিত সরবরাহ।',
+                  bn: 'দৈনন্দিন নিত্যপণ্য, মসলা ও বিশেষ পণ্যের নিয়মিত সরবরাহ।',
                 })}
               </li>
               <li>

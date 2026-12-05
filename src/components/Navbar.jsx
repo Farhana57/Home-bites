@@ -168,7 +168,7 @@ export default function Navbar({
                   onHome?.();
                 }}
                 className="flex shrink-0 items-center rounded-xl bg-white/95 px-2 py-1 shadow-sm transition hover:bg-white sm:px-2.5"
-                aria-label="Home Bites home"
+                aria-label="Home Foods home"
               >
                 <Logo className="h-7 w-auto sm:h-9" />
               </button>

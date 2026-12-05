@@ -231,7 +231,7 @@ export default function Footer({ lang, onCategory, onOpenOrders, onHighlight }) 
 
           <div className="flex flex-col gap-1 text-[10.5px] text-emerald-200/55 sm:items-end">
             <p>
-              © {new Date().getFullYear()} Home Bites · homebitesbd.com · {tr(lang, 'rights')}
+              © {new Date().getFullYear()} Home Bites · homefoodsbd.com · {tr(lang, 'rights')}
             </p>
             <p className="text-red-300/75">{tr(lang, 'madeIn')}</p>
           </div>
